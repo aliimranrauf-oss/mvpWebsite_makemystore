@@ -15,11 +15,19 @@ export const pricingFaqs: FaqItem[] = [
   },
   {
     q: "Are the prices fixed or estimates?",
-    a: "CV, LinkedIn, Complete, Biography and Portfolio Website prices are fixed, and you see the exact price before you order. For AI chatbots, SaaS MVPs, POS systems and Project Rescue, the tiers show starting prices or ranges that depend on scope. You always get a fixed quote before any work starts.",
+    a: "The tiers show starting prices or ranges that depend on scope, such as the number of pages, products or languages. You always get a fixed quote before any work starts.",
+  },
+  {
+    q: "Which package should a shop choose?",
+    a: "If you sell from a physical shop and want to be found online, take Shop Complete + POS. It includes your Google listing, website or store, chatbot, and the POS for billing and stock, and costs less than buying them separately. If you only need billing and stock, choose a POS tier on its own.",
+  },
+  {
+    q: "Is there a monthly fee?",
+    a: "Only if you want one. Setup is a one-time price. The care plan is optional, starts from £25 a month, and covers updates, fixes and monitoring. The POS is a one-time build with no forced monthly licence.",
   },
   {
     q: "How do I pay?",
-    a: "Nothing is charged when you send a form or an enquiry. Once your order or scope is confirmed, we send an invoice or payment link. Payoneer is our main method, and a secure Fiverr payment is available if you prefer that route.",
+    a: "Nothing is charged when you send a form or an enquiry. Once your scope is confirmed, we send an invoice or payment link. Payoneer is our main method, and a secure Fiverr payment is available if you prefer that route.",
   },
 ];
 

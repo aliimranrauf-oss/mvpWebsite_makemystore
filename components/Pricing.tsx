@@ -7,10 +7,12 @@ export function TierGroup({
   title,
   tiers,
   cta,
+  cols,
 }: {
   title: string;
   tiers: Tier[];
   cta?: { href: string; label: string };
+  cols?: 3 | 4;
 }) {
   const themes = tierThemes(tiers);
   return (
@@ -24,7 +26,7 @@ export function TierGroup({
           </a>
         )}
       </div>
-      <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`mt-5 grid gap-5 sm:grid-cols-2 ${cols === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         {tiers.map((t, i) => {
           const th = themes[i];
           return (
@@ -54,6 +56,14 @@ export function TierGroup({
     </div>
   );
 }
+
+const ANCHOR: Record<string, string> = {
+  "business-setup": "packages",
+  "website-store": "packages",
+  "ai-chatbot": "chatbot",
+  "care-plan": "care",
+  pos: "pos",
+};
 
 type Row = { id: string; title: string; price: string; basis: string; desc: string; page: string };
 
@@ -97,7 +107,7 @@ export default function Pricing() {
             return (
             <a
               key={r.id}
-              href={`/pricing#${r.id}`}
+              href={`/pricing#${ANCHOR[r.id] ?? "packages"}`}
               className={`group flex flex-col rounded-xl2 border p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg ${th.card} ${th.text}`}
             >
               <p className="text-sm font-semibold">{r.title}</p>

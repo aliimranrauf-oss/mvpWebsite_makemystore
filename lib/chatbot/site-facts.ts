@@ -59,7 +59,7 @@ export const siteFacts: SiteFact[] = [
   {
     q: "Is a quote or consultation free?",
     keywords: ["free quote", "free consultation", "free consult", "no obligation", "free estimate", "any obligation", "commitment"],
-    a: "Yes. Asking is free and carries no obligation: send your details at /contact and you get a fixed quote back first. POS projects start with a free consultation and Project Rescue starts with a free scope review.",
+    a: "Yes. Asking is free and carries no obligation: send your details at /contact and you get a fixed quote back first. POS projects start with a free consultation.",
   },
   {
     q: "How do I pay?",
@@ -68,7 +68,7 @@ export const siteFacts: SiteFact[] = [
       "fiverr", "bank transfer", "credit card", "deposit", "pay by invoice", "direct invoice", "send me an invoice", "upfront", "advance payment", "installment",
       "instalment", "payment terms", "when do i pay",
     ],
-    a: "We mainly take payment through Payoneer, either by direct invoice or a payment link, and a secure Fiverr payment is available if you'd rather pay that way. Nothing is charged when you send a form. For development projects our Terms say a deposit may be required to begin, with the balance due on delivery unless agreed otherwise. For CV and career-document orders, we confirm your payment details when we confirm your order. All prices are in GBP, and you can tell us your preferred currency so we confirm the equivalent first.",
+    a: "We mainly take payment through Payoneer, either by direct invoice or a payment link, and a secure Fiverr payment is available if you'd rather pay that way. Nothing is charged when you send a form. For projects our Terms say a deposit may be required to begin, with the balance due on delivery unless agreed otherwise. All prices are in GBP, and you can tell us your preferred currency so we confirm the equivalent first.",
   },
   {
     q: "What currency are your prices in?",
@@ -78,12 +78,12 @@ export const siteFacts: SiteFact[] = [
   {
     q: "Do you offer discounts?",
     keywords: ["discount", "coupon", "promo", "offer code", "negotiate", "reduce the price", "lower price", "best price", "special offer"],
-    a: "Our prices are set as listed. The built-in savings are the Complete Package (£50 less than buying the CV & Cover Letter and LinkedIn packages separately) and the limited-offer All-in-One Career Bundle: a fixed £500 that includes the CV, cover letter, LinkedIn, biography and portfolio website. For anything else, ask the team at /contact. If a lighter option helps, the Starter MVP and Basic FAQ Bot tiers are our entry points.",
+    a: "Our prices are set as listed. The Shop Complete + POS package costs less than buying the website, chatbot and POS separately. For anything else, ask the team at /contact. If a lighter option helps, the Starter package and the Basic FAQ Bot tier are our entry points.",
   },
   {
     q: "What is your refund and cancellation policy?",
     keywords: ["refund", "money back", "cancel", "cancellation", "terms of service", "terms and conditions", "your terms", "guarantee", "satisfaction"],
-    a: "Our Terms of Service (/terms) cover this. For development projects: you get a fixed quote before work starts, a deposit may be required to begin, and deposits are generally non-refundable once work has started, except where the law requires. Either side can cancel before delivery by email, and work already completed is billable. We address defects reported within a reasonable period after delivery. For CV and career-document orders you see the fixed price first and nothing is charged until we confirm your order, so email us at " + CONTACT_EMAIL + " with any specific refund question before you pay.",
+    a: "Our Terms of Service (/terms) cover this. You get a fixed quote before work starts, a deposit may be required to begin, and deposits are generally non-refundable once work has started, except where the law requires. Either side can cancel before delivery by email, and work already completed is billable. We address defects reported within a reasonable period after delivery. Email us at " + CONTACT_EMAIL + " with any specific refund question before you pay.",
   },
   {
     q: "How do you handle my personal data?",
@@ -103,12 +103,12 @@ export const siteFacts: SiteFact[] = [
       "are you ai", "is this ai", "about your company", "about your team", "about makemystore", "about the company",
       "about us", "your team", "who am i talking",
     ],
-    a: "MakeMyStore is a UK-based team of real developers. We build AI chatbots, SaaS MVPs and POS systems, rescue stuck AI-built projects, and run a career-documents service for job seekers in the Gulf. AI is a tool we use where it genuinely helps, but a human builds and checks every delivery, and you deal directly with the person building it, with no account managers. More: /about",
+    a: "MakeMyStore is a UK-based team of real developers. We help small local businesses get found on Google, sell online with a website or store, answer customers with an AI chatbot, and run their shop with a POS & shop management system. AI is a tool we use where it genuinely helps, but a human builds and checks every delivery, and you deal directly with the person building it, with no account managers. More: /about",
   },
   {
     q: "Which countries do you work with?",
     keywords: ["which countries", "what countries", "work with clients", "clients in", "work internationally", "international clients", "worldwide", "do you work in", "do you serve", "outside the uk", "overseas"],
-    a: "We serve clients in the US, UK, Europe, Australia and the UAE, and our CV service is built for job seekers across the Gulf (Saudi Arabia, UAE, Qatar, Kuwait, Bahrain and Oman). Prices are in GBP. We have chatbot pages for the UK (/ai-chatbot/uk), USA (/ai-chatbot/usa), Australia (/ai-chatbot/australia) and UAE (/ai-chatbot/uae).",
+    a: "We serve clients in the US, UK, Europe, Australia and the UAE. Prices are in GBP. We have chatbot pages for the UK (/ai-chatbot/uk), USA (/ai-chatbot/usa), Australia (/ai-chatbot/australia) and UAE (/ai-chatbot/uae).",
   },
   {
     q: "What support do I get after delivery, and who hosts it?",
@@ -118,7 +118,7 @@ export const siteFacts: SiteFact[] = [
   {
     q: "How many revisions do I get?",
     keywords: ["revisions", "revision", "amendments", "changes after", "edits"],
-    a: "CV, LinkedIn, Biography, Portfolio Website and Complete packages all include 11 months of free revisions. The Basic FAQ Bot includes 1 revision round. For other projects, small tweaks after launch are free for existing customers.",
+    a: "The Basic FAQ Bot includes 1 revision round. For other projects, small tweaks after launch are free for existing customers, and the optional care plan covers ongoing updates.",
   },
   {
     q: "Can you build something that isn't on your list?",
@@ -128,7 +128,7 @@ export const siteFacts: SiteFact[] = [
   {
     q: "Do you have a blog?",
     keywords: ["blog", "articles", "guides", "tutorials"],
-    a: "Our blog at /blog will carry straight-talk guides on AI chatbots, SaaS MVPs, POS systems and shipping real production code. There are no posts yet, so check back soon. Practical guides are already at /guides.",
+    a: "Our blog at /blog will carry guides on Google Business Profile, AI chatbots and POS systems. There are no posts yet, so check back soon. Practical guides are already at /guides.",
   },
 ];
 
@@ -143,7 +143,7 @@ const toolFacts: SiteFact[] = [
   ...tools.map((t) => ({
     q: `Do you have a free ${t.name.toLowerCase()}?`,
     keywords: [t.name.toLowerCase(), ...t.keywords.filter((k) => k.length > 8)],
-    a: `Yes. Our free ${t.name} is at /tools/${t.slug}. No sign-up needed. ${t.cta.text} ${t.cta.href}`,
+    a: `Yes. Our free ${t.name} is at /tools/${t.slug}. No sign-up needed.`,
   })),
 ];
 siteFacts.push(...toolFacts);

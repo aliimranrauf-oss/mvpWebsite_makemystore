@@ -93,15 +93,30 @@ export const setupTiers: Tier[] = [
   {
     name: "Complete",
     slug: "setup-complete",
-    price: "£500–£800",
-    desc: "Everything: be found, sell online, and answer customers automatically.",
+    price: "£650–£1,000",
+    desc: "Be found, sell online, and answer customers automatically.",
     features: [
       "Google Business Profile setup",
       "Website or online store",
       "AI chatbot on website and WhatsApp",
       "Review-collection setup",
     ],
-    setupFrom: 500,
+    setupFrom: 650,
+    monthlyFrom: 25,
+  },
+  {
+    name: "Shop Complete + POS",
+    slug: "setup-shop-pos",
+    price: "From £900",
+    desc: "For shops: everything in Complete, plus a POS & shop management system for billing and stock.",
+    features: [
+      "Everything in Complete",
+      "POS: billing, inventory and customer ledger",
+      "Invoices by print, PDF or WhatsApp",
+      "Sales and stock reports",
+      "Saves vs buying each part separately",
+    ],
+    setupFrom: 900,
     monthlyFrom: 25,
   },
 ];
