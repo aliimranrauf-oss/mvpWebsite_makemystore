@@ -397,7 +397,7 @@ function buildEntries(): Entry[] {
     {
       keywords: PRICE_WORDS,
       requires: POS_TERMS,
-      response: `POS & shop management is a one-time build fee, with no forced monthly license. Exact pricing depends on the modules you need:\n${tierLines(posTiers)}\n\nDetails: /pos-system#pricing`,
+      response: `POS & shop management is a one-time build fee, with no forced monthly license. Starter and Business are fixed prices; the Custom / Multi-Branch tier is priced after a call:\n${tierLines(posTiers)}\n\nDetails: /pos-system#pricing`,
     },
     {
       keywords: ["how long", "how fast", "timeline", "delivery", "turnaround", "how soon"],
@@ -556,6 +556,14 @@ function buildEntries(): Entry[] {
   entries.push({
     keywords: ["service", "services", "what do you offer", "what do you do", "what can you build"],
     response: `Here's what we offer:\n\n${servicesSummary}\n• POS & Shop Management System (${posTiers[0].price}) — billing, stock and customer records for shops. See /pos-system\n\nAll prices are in GBP. Full pricing: /pricing\n\nWant details on one? Just ask.`,
+  });
+
+  // Setup packages (Starter / Growth / Complete / Shop Complete + POS).
+  entries.push({
+    keywords: ["package", "packages", "~starter", "~growth", "~complete", "shop complete", "bundle", "google business profile price", "website price", "website cost", "store price", "which package"],
+    requires: ["package", "packages", "starter", "growth", "complete", "bundle", "website", "store", "google business", "shop"],
+    response: `Our setup packages (fixed prices in GBP):\n${tierLines(setupTiers)}\n\nStarter gets you found on Google, Growth adds a full website or store, Complete adds the AI chatbot, and Shop Complete + POS adds billing and stock for shops. Extra pages, products or languages are quoted before work starts. Details: /business-setup · All prices: /pricing`,
+    suggestQuote: true,
   });
 
   // Pricing summary, generated from the same data used on /pricing and the homepage.

@@ -269,7 +269,8 @@ POS extra detail: built for any retail or service business, for example battery
 & solar shops, grocery and general stores, pharmacies, electronics and mobile
 shops, hardware stores, garments and boutiques, auto parts shops, and
 wholesale and distribution. It is a one-time build fee with no forced monthly
-license; exact pricing depends on the modules needed. A focused Starter build
+license. Starter POS and Business POS + AI are fixed prices (see the pricing
+list); only Custom / Multi-Branch is priced after a call. A focused Starter build
 typically takes a few weeks, and an exact estimate comes after a short
 discovery call. Every system is custom: stock structure, billing flow, reports,
 staff roles, multiple branches or the AI assistant.
