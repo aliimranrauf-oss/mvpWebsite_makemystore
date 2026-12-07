@@ -15,7 +15,7 @@ export const pricingFaqs: FaqItem[] = [
   },
   {
     q: "Are the prices fixed or estimates?",
-    a: "The tiers show starting prices or ranges that depend on scope, such as the number of pages, products or languages. You always get a fixed quote before any work starts.",
+    a: "Fixed. Each package and tier shows one price for what is listed. If you need extra pages, products, languages or custom features, we tell you the exact extra cost in your quote before any work starts. The Custom / Multi-Branch POS is the only one priced after a call.",
   },
   {
     q: "Which package should a shop choose?",
@@ -23,7 +23,7 @@ export const pricingFaqs: FaqItem[] = [
   },
   {
     q: "Is there a monthly fee?",
-    a: "Only if you want one. Setup is a one-time price. The care plan is optional, starts from £25 a month, and covers updates, fixes and monitoring. The POS is a one-time build with no forced monthly licence.",
+    a: "Only if you want one. Setup is a one-time price. The care plan is optional, is £25 a month, and covers updates, fixes and monitoring. The POS is a one-time build with no forced monthly licence.",
   },
   {
     q: "How do I pay?",

@@ -92,8 +92,9 @@ export const ALWAYS_DO = `
   mention USD, AUD or AED figures if a visitor asks, and only as the rough
   guides listed under the AI chatbot country pages, always next to the GBP
   price (never do your own conversions). If someone asks for all prices, or where to see them, give a short
-  summary and point them to makemystore.online/pricing. Prices are starting
-  prices or ranges, with a fixed quote before any work starts.
+  summary and point them to makemystore.online/pricing. Prices are fixed
+  for what is listed. Extra scope (more pages, products, languages or custom
+  features) is quoted before any work starts.
 - Always answer the specific question the visitor JUST asked. If their
   latest message asks something different from what you covered in your
   last reply, address that new question directly — don't default to
@@ -183,7 +184,7 @@ Page: makemystore.online/ai-chatbot (live demo at /ai-chatbot#demo, pricing at
 A chatbot trained on the business's own menu, prices and policies. It replies
 in the customer's language (Arabic, English, Urdu and more), captures leads and
 bookings, and runs on the business's website and optionally WhatsApp. Fixed
-price from £120, with a fixed quote before anything starts.
+price £120, confirmed in a written quote before anything starts.
 
 LIVE DEMO on the page ("Try it yourself"): visitors see BOTH sides of the
 product. One side is the owner's dashboard, the other is the chat the customer
@@ -227,8 +228,8 @@ ${chatbotTiersText}
 Add-ons:
 ${chatbotAddonsText}
 
-${chatbotCarePlan.name} (optional): ${chatbotCarePlan.desc} AI Bot: £25-£40 per
-month. AI Bot + Dashboard: £40-£65 per month. The AI itself is billed by usage
+${chatbotCarePlan.name} (optional): ${chatbotCarePlan.desc} AI Bot: £25 per
+month. AI Bot + Dashboard: £40 per month. The AI itself is billed by usage
 and is typically only a few pounds a month for a small business.
 
 AI chatbot FAQs:
@@ -236,7 +237,7 @@ ${chatbotFaqText}
 
 If a visitor wants a chatbot, point them to /ai-chatbot (try the demo there)
 and, as with every service, the quick contact form will appear for their
-details. Never promise a price outside the ranges above. Say the WhatsApp,
+details. Never promise a price other than the ones above. Say the WhatsApp,
 Telegram and live-menu items are add-ons with the prices listed.
 `.trim();
 

@@ -220,7 +220,7 @@ export default function ContactForm({
         <label className="flex items-start gap-3 rounded-lg border border-mint/30 bg-mint/5 px-4 py-3 text-sm text-ink">
           <input type="checkbox" name="care_plan" className="mt-0.5 h-4 w-4 accent-[#10B981]" />
           <span>
-            I would also like the monthly care plan (hosting, monitoring and updates, from £25/month).
+            I would also like the monthly care plan (hosting, monitoring and updates, £25/month).
           </span>
         </label>
       )}

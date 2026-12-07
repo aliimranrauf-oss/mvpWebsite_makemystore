@@ -67,7 +67,7 @@ export default function PricingPage() {
         <PageHeader
           eyebrow="Pricing"
           title="Clear prices for your business"
-          description="All prices are in pounds sterling. Pick a package, or add services one by one. Every project gets a fixed quote before any work starts."
+          description="All prices are in pounds sterling. Pick a package, or add services one by one. Every price is fixed for what is listed, with a written quote before any work starts."
         >
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
@@ -117,7 +117,7 @@ export default function PricingPage() {
             <p className="mt-6 max-w-3xl text-sm text-muted">
               Starter gets you found on Google. Growth adds a full website or store. Complete adds the AI chatbot.
               Shop Complete + POS is for shops that also need billing and stock: it costs less than buying the
-              website, chatbot and POS separately. The exact price inside each range depends on your pages, products and languages.
+              website, chatbot and POS separately. Prices are fixed for what is listed. Extra pages, products or languages are quoted before work starts.
             </p>
           </div>
         </section>
@@ -126,7 +126,7 @@ export default function PricingPage() {
           <div className="mx-auto max-w-content px-5 py-20 sm:px-8 sm:py-28">
             <SectionHead
               title="AI Chatbot"
-              note="Already have a website or a Google listing? Add a chatbot on its own. Starting prices and ranges by tier, with a fixed quote once we know your business."
+              note="Already have a website or a Google listing? Add a chatbot on its own. One fixed price per tier, confirmed in a written quote once we know your business."
             />
             <div className="mt-12">
               <TierGroup

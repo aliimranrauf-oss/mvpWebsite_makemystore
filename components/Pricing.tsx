@@ -79,7 +79,7 @@ function buildRows(): Row[] {
   rows.push({
     id: "pos",
     title: "POS & Shop Management System (add-on)",
-    price: "From £320",
+    price: "£320",
     basis: "Fixed quote after a short scope review",
     desc: "Optional inventory, billing and customer system for shops.",
     page: "/pos-system",

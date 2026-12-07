@@ -78,7 +78,7 @@ export default function BusinessSetupPage() {
           <div className="mx-auto max-w-content px-5 py-16 sm:px-8">
             <TierGroup title="Setup packages" tiers={setupTiers} cta={{ href: "/contact", label: "Get a quote" }} />
             <p className="mt-6 text-sm text-muted">
-              Monthly care plan from £25 / month. We never guarantee Google rankings, and your listing always stays in your own account.
+              Monthly care plan £25 / month. We never guarantee Google rankings, and your listing always stays in your own account.
             </p>
           </div>
         </section>

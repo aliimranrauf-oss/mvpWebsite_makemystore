@@ -127,7 +127,7 @@ export default function RootLayout({
         { "@type": "Country", name: "Canada" },
         { "@type": "AdministrativeArea", name: "European Union" },
       ],
-      priceRange: "£120-£1250+",
+      priceRange: "£120-£950+",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",

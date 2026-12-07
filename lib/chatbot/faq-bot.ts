@@ -95,7 +95,7 @@ function buildEntries(): Entry[] {
     {
       keywords: ["care plan", "monthly", "per month", "running cost", "ongoing", "hosting", "maintenance", "ai cost", "usage"],
       requires: CB_TERMS,
-      response: `${chatbotCarePlan.desc} AI Bot: £25–£40 per month; AI Bot + Dashboard: £40–£65 per month.\n\n${chatbotFaqs[6].a}`,
+      response: `${chatbotCarePlan.desc} AI Bot: £25 per month; AI Bot + Dashboard: £40 per month.\n\n${chatbotFaqs[6].a}`,
     },
     {
       keywords: ["price", "pricing", "cost", "how much", "rates", "cheap", "affordable", "budget", "packages", "plans"],
@@ -564,7 +564,7 @@ function buildEntries(): Entry[] {
   const posSummary = posTiers.map((t) => `${t.name}: ${t.price}`).join(", ");
   entries.push({
     keywords: ["price", "pricing", "cost", "how much", "rates", "budget"],
-    response: `Quick pricing overview (all prices in GBP):\n• Setup packages: ${setupSummary}\n• Chatbots: ${chatbotSummary}\n• POS & Shop Management: ${posSummary}\n• Care plan: from £25 / month (optional)\n\nEvery project gets a fixed quote before any work starts. Everything on one page: /pricing`,
+    response: `Quick pricing overview (all prices in GBP):\n• Setup packages: ${setupSummary}\n• Chatbots: ${chatbotSummary}\n• POS & Shop Management: ${posSummary}\n• Care plan: £25 / month (optional)\n\nPrices are fixed for what is listed, and you get a written quote before any work starts. Everything on one page: /pricing`,
   });
 
   // Small talk.

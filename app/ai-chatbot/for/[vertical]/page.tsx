@@ -114,7 +114,7 @@ export default function VerticalPage({ params }: Props) {
                   </ul>
                   {firstYearFrom(t) && (
                     <p className="mt-4 text-xs text-muted">
-                      + Care plan from £{t.monthlyFrom}/month · first year from £{firstYearFrom(t)?.toLocaleString("en-GB")}
+                      + Care plan £{t.monthlyFrom}/month · first year £{firstYearFrom(t)?.toLocaleString("en-GB")}
                     </p>
                   )}
                 </a>

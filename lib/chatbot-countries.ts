@@ -62,7 +62,7 @@ export const chatbotCountries: CountryPage[] = [
     ogLocale: "en_GB",
     metaTitle: "AI Chatbot Development for UK Businesses — MakeMyStore",
     metaDescription:
-      "Custom AI chatbot for UK businesses, on your website and WhatsApp. Answers enquiries out of hours, books leads, built around UK GDPR. Fixed price from £120.",
+      "Custom AI chatbot for UK businesses, on your website and WhatsApp. Answers enquiries out of hours, books leads, built around UK GDPR. Fixed price: £120.",
     keywords: [
       "AI chatbot for UK businesses",
       "WhatsApp chatbot UK",
@@ -104,9 +104,9 @@ export const chatbotCountries: CountryPage[] = [
     ],
     currencyName: "GBP",
     tierPrices: {
-      "basic-faq-bot": "£120–£200",
-      "ai-bot": "£480–£950",
-      "ai-bot-dashboard": "from £950",
+      "basic-faq-bot": "£120",
+      "ai-bot": "£480",
+      "ai-bot-dashboard": "£950",
     },
     addonNote: "WhatsApp connection: +£95.",
     priceNote:
@@ -200,9 +200,9 @@ export const chatbotCountries: CountryPage[] = [
     ],
     currencyName: "USD",
     tierPrices: {
-      "basic-faq-bot": "approx. $160–$270",
-      "ai-bot": "approx. $650–$1,300",
-      "ai-bot-dashboard": "from approx. $1,300",
+      "basic-faq-bot": "approx. $160",
+      "ai-bot": "approx. $650",
+      "ai-bot-dashboard": "approx. $1,300",
     },
     addonNote: "WhatsApp connection: +£95 (about $130). Text (SMS) follow-up is quoted separately.",
     priceNote:
@@ -296,9 +296,9 @@ export const chatbotCountries: CountryPage[] = [
     ],
     currencyName: "AUD",
     tierPrices: {
-      "basic-faq-bot": "approx. A$230–$380",
-      "ai-bot": "approx. A$910–$1,800",
-      "ai-bot-dashboard": "from approx. A$1,800",
+      "basic-faq-bot": "approx. A$230",
+      "ai-bot": "approx. A$910",
+      "ai-bot-dashboard": "approx. A$1,800",
     },
     addonNote: "WhatsApp connection: +£95 (about A$180).",
     priceNote:
@@ -322,7 +322,7 @@ export const chatbotCountries: CountryPage[] = [
       },
       {
         q: "How much does an AI chatbot cost in Australian dollars?",
-        a: "Pricing is set in pounds sterling: Basic FAQ bots from £120, AI bots from £480 and the dashboard version from £950. At recent exchange rates that is roughly A$230, A$910 and A$1,800. Rates move, so treat the AUD figures as a guide. The fixed quote you receive before we start is what counts.",
+        a: "Pricing is set in pounds sterling: Basic FAQ bots are £120, AI bots £480 and the dashboard version £950. At recent exchange rates that is roughly A$230, A$910 and A$1,800. Rates move, so treat the AUD figures as a guide. The fixed quote you receive before we start is what counts.",
       },
       {
         q: "Does the Privacy Act apply to my business?",
@@ -388,9 +388,9 @@ export const chatbotCountries: CountryPage[] = [
     ],
     currencyName: "AED",
     tierPrices: {
-      "basic-faq-bot": "approx. AED 600–1,000",
-      "ai-bot": "approx. AED 2,400–4,700",
-      "ai-bot-dashboard": "from approx. AED 4,700",
+      "basic-faq-bot": "approx. AED 600",
+      "ai-bot": "approx. AED 2,400",
+      "ai-bot-dashboard": "approx. AED 4,700",
     },
     addonNote: "WhatsApp connection: +£95 (about AED 470).",
     priceNote:
@@ -414,7 +414,7 @@ export const chatbotCountries: CountryPage[] = [
       },
       {
         q: "How much does an AI chatbot cost in dirhams?",
-        a: "Pricing is set in pounds sterling: Basic FAQ bots from £120, AI bots from £480 and the dashboard version from £950. At about 4.95 dirhams to the pound, that is roughly AED 600, AED 2,400 and AED 4,700. You get a fixed quote before anything starts.",
+        a: "Pricing is set in pounds sterling: Basic FAQ bots are £120, AI bots £480 and the dashboard version £950. At about 4.95 dirhams to the pound, that is roughly AED 600, AED 2,400 and AED 4,700. You get a fixed quote before anything starts.",
       },
       {
         q: "Can I change Ramadan hours and offers myself?",

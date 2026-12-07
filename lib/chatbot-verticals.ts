@@ -28,7 +28,7 @@ export const chatbotVerticals: ChatbotVertical[] = [
     short: "restaurant",
     metaTitle: "AI Chatbot for Restaurants & Cafes: Menu, Bookings, WhatsApp | MakeMyStore",
     metaDescription:
-      "An AI chatbot for your restaurant that answers menu, allergen, opening-hours and booking questions 24/7 in any language. Try the live demo. From £120, fixed price.",
+      "An AI chatbot for your restaurant that answers menu, allergen, opening-hours and booking questions 24/7 in any language. Try the live demo. £120 fixed price.",
     keywords: ["AI chatbot for restaurants", "restaurant chatbot", "WhatsApp chatbot for restaurants", "menu chatbot"],
     eyebrow: "AI chatbot for restaurants and cafes",
     h1: "Stop answering the same menu questions all day",
@@ -67,7 +67,7 @@ export const chatbotVerticals: ChatbotVertical[] = [
     short: "clinic",
     metaTitle: "AI Chatbot for Clinics & Dentists: Enquiries & Appointments | MakeMyStore",
     metaDescription:
-      "An AI chatbot for clinics and dental practices that answers price, service and opening-hours questions 24/7 and captures appointment requests. Live demo. From £120.",
+      "An AI chatbot for clinics and dental practices that answers price, service and opening-hours questions 24/7 and captures appointment requests. Live demo. £120 fixed price.",
     keywords: ["AI chatbot for clinics", "dental clinic chatbot", "appointment chatbot", "medical practice chatbot"],
     eyebrow: "AI chatbot for clinics and dentists",
     h1: "Answer patient enquiries even when the front desk is closed",
@@ -106,7 +106,7 @@ export const chatbotVerticals: ChatbotVertical[] = [
     short: "salon",
     metaTitle: "AI Chatbot for Salons & Spas: Prices, Bookings, WhatsApp | MakeMyStore",
     metaDescription:
-      "An AI chatbot for beauty salons and spas that answers price and availability questions 24/7 and captures booking requests. Try the live demo. From £120, fixed price.",
+      "An AI chatbot for beauty salons and spas that answers price and availability questions 24/7 and captures booking requests. Try the live demo. £120 fixed price.",
     keywords: ["AI chatbot for salons", "beauty salon chatbot", "spa booking chatbot", "WhatsApp chatbot for salons"],
     eyebrow: "AI chatbot for salons and spas",
     h1: "Turn late-night price questions into booked appointments",

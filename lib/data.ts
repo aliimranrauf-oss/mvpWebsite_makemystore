@@ -22,7 +22,7 @@ export const services = [
       "Photos, hours, services and WhatsApp link",
       "Review-collection link and QR setup",
     ],
-    price: "From £150",
+    price: "£150",
     accent: "mint" as const,
   },
   {
@@ -34,7 +34,7 @@ export const services = [
       "Mobile-first, WhatsApp order button",
       "You own the code and the domain",
     ],
-    price: "From £250",
+    price: "£250",
     accent: "cyan" as const,
   },
   {
@@ -46,7 +46,7 @@ export const services = [
       "WhatsApp, Telegram, or website widget",
       "Leads sent straight to you",
     ],
-    price: "From £120",
+    price: "£120",
     accent: "mint" as const,
   },
   {
@@ -58,7 +58,7 @@ export const services = [
       "Chatbot answers kept current",
       "Simple monthly report",
     ],
-    price: "From £25 / month",
+    price: "£25 / month",
     accent: "cyan" as const,
   },
 ];
@@ -67,19 +67,19 @@ export const setupTiers: Tier[] = [
   {
     name: "Starter",
     slug: "setup-starter",
-    price: "£150–£250",
+    price: "£250",
     desc: "Get found on Google with a simple one-page website.",
     features: [
       "Google Business Profile setup",
       "1-page website with WhatsApp button",
       "Contact form and Google Maps link",
     ],
-    setupFrom: 150,
+    setupFrom: 250,
   },
   {
     name: "Growth",
     slug: "setup-growth",
-    price: "£300–£500",
+    price: "£400",
     desc: "A full website or simple online store for your business.",
     features: [
       "Google Business Profile setup",
@@ -87,13 +87,13 @@ export const setupTiers: Tier[] = [
       "WhatsApp ordering and basic SEO",
     ],
     highlight: true,
-    setupFrom: 300,
+    setupFrom: 400,
     monthlyFrom: 25,
   },
   {
     name: "Complete",
     slug: "setup-complete",
-    price: "£650–£1,000",
+    price: "£700",
     desc: "Be found, sell online, and answer customers automatically.",
     features: [
       "Google Business Profile setup",
@@ -101,22 +101,22 @@ export const setupTiers: Tier[] = [
       "AI chatbot on website and WhatsApp",
       "Review-collection setup",
     ],
-    setupFrom: 650,
+    setupFrom: 700,
     monthlyFrom: 25,
   },
   {
     name: "Shop Complete + POS",
     slug: "setup-shop-pos",
-    price: "From £900",
+    price: "£950",
     desc: "For shops: everything in Complete, plus a POS & shop management system for billing and stock.",
     features: [
       "Everything in Complete",
       "POS: billing, inventory and customer ledger",
       "Invoices by print, PDF or WhatsApp",
       "Sales and stock reports",
-      "Saves vs buying each part separately",
+      "Saves £70 vs buying each part separately",
     ],
-    setupFrom: 900,
+    setupFrom: 950,
     monthlyFrom: 25,
   },
 ];
@@ -144,7 +144,7 @@ export const chatbotTiers: Tier[] = [
   {
     name: "Basic FAQ Bot",
     slug: "basic-faq-bot",
-    price: "£120–£200",
+    price: "£120",
     desc: "Instant answers to the questions customers ask every day: hours, prices, location, policies.",
     features: [
       "Answers from a Q&A list you approve",
@@ -158,7 +158,7 @@ export const chatbotTiers: Tier[] = [
     slug: "ai-bot",
     setupFrom: 480,
     monthlyFrom: 25,
-    price: "£480–£950",
+    price: "£480",
     desc: "Understands any question and replies in your customer's language, using your real business information.",
     features: [
       "Everything in Basic",
@@ -174,7 +174,7 @@ export const chatbotTiers: Tier[] = [
     slug: "ai-bot-dashboard",
     setupFrom: 950,
     monthlyFrom: 40,
-    price: "from £950",
+    price: "£950",
     desc: "Run your bot yourself. Change stock, prices and hours in a private dashboard, and the bot updates instantly.",
     features: [
       "Everything in AI Bot",
@@ -196,13 +196,13 @@ export function firstYearFrom(t: Tier): number | null {
 export const chatbotAddons = [
   { name: "WhatsApp connection", price: "+£95" },
   { name: "Telegram connection", price: "+£80" },
-  { name: "Live menu page for your website (always matches your dashboard)", price: "+£120–£200" },
+  { name: "Live menu page for your website (always matches your dashboard)", price: "+£120" },
   { name: "Your own address, e.g. bot.yourbusiness.com", price: "+£40" },
 ];
 
 export const chatbotCarePlan = {
   name: "Care plan",
-  price: "£25–£40 / month (AI Bot) · £40–£65 / month (Dashboard)",
+  price: "£25 / month (AI Bot) · £40 / month (Dashboard)",
   desc: "We host and monitor your bot, update your information and fix problems. Includes the AI usage for up to 3,000 customer replies a month.",
 };
 
@@ -253,7 +253,7 @@ export const rescueTiers: Tier[] = [
 export const posTiers: Tier[] = [
   {
     name: "Starter POS",
-    price: "From £320",
+    price: "£320",
     desc: "Core billing and stock for a single shop.",
     features: [
       "Inventory with stock history",
@@ -264,7 +264,7 @@ export const posTiers: Tier[] = [
   },
   {
     name: "Business POS + AI",
-    price: "From £720",
+    price: "£720",
     desc: "Everything in Starter, plus suppliers, payments, and the AI assistant.",
     features: [
       "Everything in Starter POS",
@@ -410,7 +410,7 @@ export const chatbotFaqs = [
   },
   {
     q: "What will it cost me in the first year?",
-    a: "Setup is a one-time price, and the optional care plan is monthly. For example, an AI Bot starting at £480 with the £25/month care plan is from £780 in the first year, and an AI Bot + Dashboard starting at £950 with the £40/month care plan is from £1,430. Your fixed quote shows your exact numbers before we start.",
+    a: "Setup is a one-time price, and the optional care plan is monthly. For example, an AI Bot at £480 with the £25/month care plan is £780 in the first year, and an AI Bot + Dashboard at £950 with the £40/month care plan is £1,430. Your quote confirms the exact numbers before we start.",
   },
   {
     q: "Is my customers' data safe, and who owns it?",
