@@ -1,3 +1,4 @@
+import FeatureCard from "@/components/FeatureCard";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -19,11 +20,9 @@ export default function GuidesPage() {
       <main>
         <PageHeader eyebrow="Guides" title="Guides and comparisons" description="Plain-English advice for store owners and founders." />
         <section className="mx-auto grid max-w-content gap-5 px-5 py-14 sm:grid-cols-2 sm:px-8">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/guides/${g.slug}`} className="rounded-xl2 border border-border p-6 hover:border-mint">
-              <span className="text-xs font-semibold text-mint">{g.kind}</span>
-              <h2 className="mt-1 font-display text-lg font-semibold text-ink">{g.title}</h2>
-              <p className="mt-2 text-sm text-muted">{g.description}</p>
+          {guides.map((g, idx) => (
+            <Link key={g.slug} href={`/guides/${g.slug}`} className="block">
+              <FeatureCard i={idx} badge={g.kind} title={g.title}>{g.description}</FeatureCard>
             </Link>
           ))}
         </section>

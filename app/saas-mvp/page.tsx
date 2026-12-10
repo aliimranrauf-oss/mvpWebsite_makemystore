@@ -1,3 +1,4 @@
+import FeatureCard from "@/components/FeatureCard";
 import ServiceReviews from "@/components/ServiceReviews";
 import { SERVICE_GROUPS } from "@/lib/reviews";
 import { ArrowRight, Check, Rocket, Database, Bot, Github } from "lucide-react";
@@ -109,18 +110,10 @@ export default function SaasMvpPage() {
               </p>
             </div>
             <div className="mt-12 grid gap-8 sm:grid-cols-3">
-              {included.map((item) => {
+              {included.map((item, idx) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title}>
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-cyan/10 text-cyan">
-                      <Icon size={20} />
-                    </span>
-                    <h3 className="mt-5 font-display text-lg font-semibold text-ink">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{item.desc}</p>
-                  </div>
+                  <FeatureCard key={item.title} i={idx} icon={Icon} title={item.title}>{item.desc}</FeatureCard>
                 );
               })}
             </div>
@@ -135,33 +128,9 @@ export default function SaasMvpPage() {
               </h2>
             </div>
             <div className="mt-10 grid gap-8 sm:grid-cols-3">
-              <div>
-                <h3 className="font-display text-lg font-semibold text-ink">
-                  Founders validating an idea
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Get a real, working product in front of users fast, without months of
-                  development before you know if it's worth building further.
-                </p>
-              </div>
-              <div>
-                <h3 className="font-display text-lg font-semibold text-ink">
-                  Non-technical founders
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Describe what the product needs to do — the code, hosting, and
-                  deployment are handled, and you still own everything.
-                </p>
-              </div>
-              <div>
-                <h3 className="font-display text-lg font-semibold text-ink">
-                  Teams outgrowing a no-code tool
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Move from a drag-and-drop builder to a real codebase that can scale
-                  and add features without starting over.
-                </p>
-              </div>
+              <FeatureCard i={0} title="Founders validating an idea">Get a real, working product in front of users fast, without months of development before you know if it's worth building further.</FeatureCard>
+              <FeatureCard i={1} title="Non-technical founders">Describe what the product needs to do — the code, hosting, and deployment are handled, and you still own everything.</FeatureCard>
+              <FeatureCard i={2} title="Teams outgrowing a no-code tool">Move from a drag-and-drop builder to a real codebase that can scale and add features without starting over.</FeatureCard>
             </div>
           </div>
         </section>

@@ -1,3 +1,4 @@
+import FeatureCard from "@/components/FeatureCard";
 import ServiceReviews from "@/components/ServiceReviews";
 import { SERVICE_GROUPS } from "@/lib/reviews";
 import { ArrowRight, Check, Languages, Clock, UserPlus, Stethoscope, UtensilsCrossed, Scissors, Home, ShoppingBag, Dumbbell, SlidersHorizontal, Plug } from "lucide-react";
@@ -209,22 +210,18 @@ export default function AiChatbotPage() {
               </p>
             </div>
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {niches.map((n) => {
+              {niches.map((n, idx) => {
                 const Icon = n.icon;
                 return (
-                  <div key={n.title} className="rounded-xl2 card-glow-border p-6">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-mint/10 text-mint">
-                      <Icon size={20} />
-                    </span>
-                    <h3 className="mt-4 font-display text-lg font-semibold text-ink">{n.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">Typical questions: {n.ask}</p>
+                  <FeatureCard key={n.title} i={idx} icon={Icon} title={n.title}>
+                    <p>Typical questions: {n.ask}</p>
                     {"href" in n && n.href && (
                       <a href={n.href} className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-mint hover:underline">
                         See the {n.title.split(" ")[0].toLowerCase()} page
                         <ArrowRight size={14} />
                       </a>
                     )}
-                  </div>
+                  </FeatureCard>
                 );
               })}
             </div>
@@ -243,18 +240,10 @@ export default function AiChatbotPage() {
               </p>
             </div>
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {included.map((item) => {
+              {included.map((item, idx) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title}>
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-mint/10 text-mint">
-                      <Icon size={20} />
-                    </span>
-                    <h3 className="mt-5 font-display text-lg font-semibold text-ink">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{item.desc}</p>
-                  </div>
+                  <FeatureCard key={item.title} i={idx} icon={Icon} title={item.title}>{item.desc}</FeatureCard>
                 );
               })}
             </div>
@@ -298,14 +287,8 @@ export default function AiChatbotPage() {
               <p className="mt-4 text-muted">Three simple steps, and you stay in control throughout.</p>
             </div>
             <div className="mt-12 grid gap-8 sm:grid-cols-3">
-              {steps.map((s) => (
-                <div key={s.n}>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-mint font-display text-base font-semibold text-white">
-                    {s.n}
-                  </span>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-ink">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{s.desc}</p>
-                </div>
+              {steps.map((s, idx) => (
+                <FeatureCard key={s.n} i={idx} badge={s.n} title={s.title}>{s.desc}</FeatureCard>
               ))}
             </div>
           </div>

@@ -1,3 +1,4 @@
+import FeatureCard from "@/components/FeatureCard";
 import ServiceReviews from "@/components/ServiceReviews";
 import { SERVICE_GROUPS } from "@/lib/reviews";
 import type { Metadata } from "next";
@@ -118,13 +119,7 @@ export default function ChatbotCountryPage({ params }: Props) {
               {c.channels.map((ch, i) => {
                 const Icon = i === 0 ? Globe2 : i === 1 ? MessageCircle : Check;
                 return (
-                  <div key={ch.title}>
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-mint/10 text-mint">
-                      <Icon size={20} />
-                    </span>
-                    <h3 className="mt-5 font-display text-lg font-semibold text-ink">{ch.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{ch.desc}</p>
-                  </div>
+                  <FeatureCard key={ch.title} i={i} icon={Icon} title={ch.title}>{ch.desc}</FeatureCard>
                 );
               })}
             </div>
@@ -139,13 +134,10 @@ export default function ChatbotCountryPage({ params }: Props) {
               <p className="mt-4 text-muted">Any business that gets the same customer questions again and again.</p>
             </div>
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {c.industries.map((n) => (
-                <div key={n.title} className="rounded-xl2 card-glow-border p-6">
-                  <h3 className="font-display text-lg font-semibold text-ink">{n.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted" dir="auto">
-                    Typical questions: {n.ask}
-                  </p>
-                </div>
+              {c.industries.map((n, idx) => (
+                <FeatureCard key={n.title} i={idx} title={n.title}>
+                  <p dir="auto">Typical questions: {n.ask}</p>
+                </FeatureCard>
               ))}
             </div>
           </div>

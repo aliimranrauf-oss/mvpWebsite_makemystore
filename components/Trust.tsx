@@ -1,4 +1,5 @@
 import { trustPoints as points } from "@/lib/data";
+import FeatureCard from "./FeatureCard";
 
 export default function Trust() {
   return (
@@ -14,14 +15,11 @@ export default function Trust() {
               one doesn't.
             </p>
           </div>
-          <div className="divide-y divide-border">
-            {points.map((p) => (
-              <div key={p.title} className="py-6 first:pt-0 last:pb-0">
-                <h3 className="font-medium text-ink">{p.title}</h3>
-                <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-muted">
-                  {p.desc}
-                </p>
-              </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {points.map((p, i) => (
+              <FeatureCard key={p.title} i={i} title={p.title}>
+                {p.desc}
+              </FeatureCard>
             ))}
           </div>
         </div>

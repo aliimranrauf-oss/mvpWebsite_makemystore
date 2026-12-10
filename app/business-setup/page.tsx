@@ -1,3 +1,4 @@
+import FeatureCard from "@/components/FeatureCard";
 import type { Metadata } from "next";
 import { ArrowRight, MapPin, Globe, MessageSquare, HeartHandshake } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -64,12 +65,8 @@ export default function BusinessSetupPage() {
 
         <section className="mx-auto max-w-content px-5 py-16 sm:px-8">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((s) => (
-              <div key={s.title} className="rounded-2xl border border-border bg-surface p-6">
-                <s.icon className="text-mint" size={22} />
-                <h3 className="mt-3 font-display text-lg font-semibold text-ink">{s.title}</h3>
-                <p className="mt-2 text-sm text-muted">{s.desc}</p>
-              </div>
+            {steps.map((s, idx) => (
+              <FeatureCard key={s.title} i={idx} icon={s.icon} title={s.title}>{s.desc}</FeatureCard>
             ))}
           </div>
         </section>

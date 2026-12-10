@@ -1,3 +1,4 @@
+import FeatureCard from "@/components/FeatureCard";
 import ServiceReviews from "@/components/ServiceReviews";
 import { SERVICE_GROUPS } from "@/lib/reviews";
 import { ArrowRight, Check, Wrench, Search, ShieldCheck } from "lucide-react";
@@ -114,18 +115,10 @@ export default function ProjectRescuePage() {
               </h2>
             </div>
             <div className="mt-12 grid gap-8 sm:grid-cols-3">
-              {included.map((item) => {
+              {included.map((item, idx) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title}>
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-mint/10 text-mint">
-                      <Icon size={20} />
-                    </span>
-                    <h3 className="mt-5 font-display text-lg font-semibold text-ink">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{item.desc}</p>
-                  </div>
+                  <FeatureCard key={item.title} i={idx} icon={Icon} title={item.title}>{item.desc}</FeatureCard>
                 );
               })}
             </div>

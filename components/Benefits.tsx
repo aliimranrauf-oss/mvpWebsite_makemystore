@@ -1,5 +1,6 @@
 import { Code2, Github, Unlock, Timer, MessagesSquare, LayoutGrid } from "lucide-react";
 import { benefits } from "@/lib/data";
+import FeatureCard from "./FeatureCard";
 
 const icons = [Code2, Github, Unlock, Timer, MessagesSquare, LayoutGrid];
 const items = benefits.map((b, i) => ({ ...b, icon: icons[i] }));
@@ -16,21 +17,12 @@ export default function Benefits() {
         </p>
       </div>
 
-      <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div key={item.title} className="flex gap-4">
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border text-mint">
-                <Icon size={17} />
-              </span>
-              <div>
-                <h3 className="font-medium text-ink">{item.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.desc}</p>
-              </div>
-            </div>
-          );
-        })}
+      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item, idx) => (
+          <FeatureCard key={item.title} i={idx} icon={item.icon} title={item.title}>
+            {item.desc}
+          </FeatureCard>
+        ))}
       </div>
     </section>
   );
