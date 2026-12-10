@@ -6,6 +6,7 @@ import ContactForm from "@/components/ContactForm";
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/constants";
 import { buildMetadata } from "@/lib/seo";
 import { services, chatbotTiers } from "@/lib/data";
+import { findPlan, orderHref } from "@/lib/order";
 
 export const metadata = buildMetadata({
   title: "Contact — MakeMyStore",
@@ -42,7 +43,7 @@ const REF_MESSAGES: Record<string, string> = {
 export default function ContactPage({
   searchParams,
 }: {
-  searchParams: { service?: string; ref?: string; package?: string };
+  searchParams: { service?: string; ref?: string; package?: string; plan?: string };
 }) {
   const defaultService =
     searchParams.service && services.some((s) => s.slug === searchParams.service)
@@ -50,14 +51,16 @@ export default function ContactPage({
       : "other";
 
   // Chatbot package chosen on /ai-chatbot (e.g. ?service=ai-chatbot&package=ai-bot-dashboard)
-  const chosenTier = searchParams.package
-    ? chatbotTiers.find((t) => t.slug === searchParams.package)
-    : undefined;
+  // ?package= is the older chatbot link format; keep it working for saved links.
+  const oldTier = chatbotTiers.find((t) => t.slug === searchParams.package);
+  const chosen = findPlan(
+    searchParams.plan ?? (oldTier && new URLSearchParams(orderHref(oldTier).split(/[?#]/)[1]).get("plan")!)
+  );
 
   const defaultMessage =
     (searchParams.ref && REF_MESSAGES[searchParams.ref]) ||
-    (chosenTier
-      ? `I'm interested in the ${chosenTier.name} package (${chosenTier.price}). My business is: `
+    (chosen
+      ? `I want to order: ${chosen.label} - ${chosen.name} (${chosen.price}). My business is: `
       : "");
   return (
     <>
@@ -110,16 +113,16 @@ export default function ContactPage({
                 </div>
               </div>
 
-              <div className="rounded-xl2 card-glow-border p-6 sm:p-8">
-                {chosenTier && (
+              <div id="order-form" className="scroll-mt-24 rounded-xl2 card-glow-border p-6 sm:p-8">
+                {chosen && (
                   <div className="mb-6 flex items-start justify-between gap-3 rounded-lg border border-mint/30 bg-mint/10 px-4 py-3">
                     <div>
                       <p className="text-xs font-medium uppercase tracking-wide text-mint">You selected</p>
                       <p className="mt-0.5 text-sm font-semibold text-ink">
-                        AI Chatbot: {chosenTier.name} <span className="font-normal text-muted">({chosenTier.price})</span>
+                        {chosen.label}: {chosen.name} <span className="font-normal text-muted">({chosen.price})</span>
                       </p>
                     </div>
-                    <a href="/ai-chatbot#pricing" className="shrink-0 py-1 text-xs font-medium text-mint underline underline-offset-2">
+                    <a href={chosen.back} className="shrink-0 py-1 text-xs font-medium text-mint underline underline-offset-2">
                       Change
                     </a>
                   </div>

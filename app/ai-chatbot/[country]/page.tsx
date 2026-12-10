@@ -8,6 +8,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import { chatbotTiers } from "@/lib/data";
+import { orderHref } from "@/lib/order";
 import { tierThemes } from "@/lib/card-theme";
 import { SITE_URL, WHATSAPP_NUMBER } from "@/lib/constants";
 import { chatbotCountries, getCountry, chatbotHreflang } from "@/lib/chatbot-countries";
@@ -159,8 +160,8 @@ export default function ChatbotCountryPage({ params }: Props) {
                 return (
                   <a
                     key={t.slug}
-                    href={`/contact?service=ai-chatbot&package=${t.slug}`}
-                    aria-label={`Choose ${t.name}, ${t.price}`}
+                    href={orderHref(t)}
+                    aria-label={`Order ${t.name}, ${t.price}`}
                     className={`group flex h-full flex-col rounded-xl2 border p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint ${th.card} ${th.text}`}
                   >
                     <div className={`-mx-6 -mt-6 mb-1 flex items-center justify-between gap-3 rounded-t-[calc(1.25rem-1px)] px-6 py-4 ${th.head}`}>
@@ -189,7 +190,7 @@ export default function ChatbotCountryPage({ params }: Props) {
                     <span
                       className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition-transform group-hover:scale-[1.02] ${th.btn}`}
                     >
-                      Choose this plan
+                      Order now
                       <ArrowRight size={16} />
                     </span>
                   </a>

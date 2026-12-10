@@ -1,3 +1,4 @@
+import { orderHref } from "@/lib/order";
 import { tierThemes } from "@/lib/card-theme";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -101,7 +102,7 @@ export default function VerticalPage({ params }: Props) {
               {chatbotTiers.map((t, i) => (
                 <a
                   key={t.name}
-                  href={`/contact?service=ai-chatbot&package=${t.slug}`}
+                  href={orderHref(t)}
                   className="flex flex-col overflow-hidden rounded-xl2 card-glow-border p-6 transition-colors hover:!border-mint/60"
                 >
                   <div className={`-mx-6 -mt-6 mb-1 px-6 py-4 ${tierThemes(chatbotTiers)[i].head}`}>
@@ -120,6 +121,9 @@ export default function VerticalPage({ params }: Props) {
                       + Care plan ${t.monthlyFrom}/month · first year ${firstYearFrom(t)?.toLocaleString("en-US")}
                     </p>
                   )}
+                  <span className={`mt-5 inline-flex w-full items-center justify-center rounded-full px-4 py-3 text-sm font-semibold ${tierThemes(chatbotTiers)[i].head}`}>
+                    Order now
+                  </span>
                 </a>
               ))}
             </div>

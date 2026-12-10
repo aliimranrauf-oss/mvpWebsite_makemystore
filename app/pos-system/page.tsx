@@ -12,6 +12,8 @@ import RelatedTools from "@/components/tools/RelatedTools";
 import DemoEmbed from "@/components/DemoEmbed";
 import PageHeader from "@/components/PageHeader";
 import { posTiers, posFaqs } from "@/lib/data";
+import OrderButton from "@/components/OrderButton";
+import { orderHref } from "@/lib/order";
 import { tierThemes } from "@/lib/card-theme";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import { liveDemos } from "@/lib/demos";
@@ -308,6 +310,7 @@ export default function PosSystemPage() {
                       </li>
                     ))}
                   </ul>
+                  <OrderButton href={orderHref(t)} plan={t.name} className={th.btn} />
                 </div>
               );
               })}

@@ -1,5 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import { Tier, services } from "@/lib/data";
+import OrderButton from "@/components/OrderButton";
+import { orderHref, serviceOrderHref } from "@/lib/order";
 import { tierThemes, themeAt } from "@/lib/card-theme";
 import PriceReveal from "./PriceReveal";
 
@@ -52,6 +54,7 @@ export function TierGroup({
                 </li>
               ))}
             </ul>
+            <OrderButton href={orderHref(t)} plan={t.name} className={th.btn} />
           </div>
           </PriceReveal>
           );
@@ -110,21 +113,23 @@ export default function Pricing() {
             const th = themeAt(i);
             return (
             <PriceReveal key={r.id} index={i}>
-            <a
-              href={`/pricing#${ANCHOR[r.id] ?? "packages"}`}
-              className={`group flex h-full flex-col rounded-xl2 border p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${th.card} ${th.text}`}
+            <div
+              className={`flex h-full flex-col rounded-xl2 border p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${th.card} ${th.text}`}
             >
               <p className="text-sm font-semibold">{r.title}</p>
               <p className="mt-3 font-display text-3xl font-semibold">{r.price}</p>
               <span className={`mt-2 inline-flex w-fit rounded-full px-2.5 py-1 text-[11px] font-semibold ${th.chip}`}>
                 {r.basis}
               </span>
-              <p className={`mt-4 flex-1 border-t border-current/10 pt-4 text-sm leading-relaxed ${th.sub}`}>{r.desc}</p>
-              <span className={`mt-5 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-transform group-hover:scale-[1.02] ${th.btn}`}>
+              <p className={`mt-4 border-t border-current/10 pt-4 text-sm leading-relaxed ${th.sub}`}>{r.desc}</p>
+              <OrderButton href={serviceOrderHref(r.id)} plan={r.title} className={th.btn} />
+              <a
+                href={`/pricing#${ANCHOR[r.id] ?? "packages"}`}
+                className="mt-3 text-center text-sm font-medium underline underline-offset-4"
+              >
                 See prices
-                <ArrowRight size={14} />
-              </span>
-            </a>
+              </a>
+            </div>
             </PriceReveal>
             );
           })}
