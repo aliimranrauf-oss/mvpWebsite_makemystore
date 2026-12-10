@@ -34,7 +34,9 @@ export function TierGroup({
             key={t.name}
             className={`flex h-full flex-col rounded-xl2 border p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg ${th.card} ${th.text}`}
           >
-            <p className="text-sm font-semibold">{t.name}</p>
+            <div className={`-mx-6 -mt-6 mb-1 rounded-t-[calc(1.25rem-1px)] px-6 py-4 ${th.head}`}>
+              <p className="font-display text-lg font-semibold leading-snug">{t.name}</p>
+            </div>
             <p className="mt-3 font-display text-3xl font-semibold">{t.price}</p>
             <p className={`mt-3 text-sm leading-relaxed ${th.sub}`}>{t.desc}</p>
             <ul className="mt-5 space-y-2.5 border-t border-current/10 pt-5">

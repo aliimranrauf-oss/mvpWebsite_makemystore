@@ -38,17 +38,18 @@ export default function ServiceCards() {
             return (
               <div
                 key={s.title}
-                className={`flex flex-col rounded-xl2 border p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg ${th.card} ${th.text}`}
+                className={`flex flex-col overflow-hidden rounded-xl2 border shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg ${th.card} ${th.text}`}
               >
-                <span
-                  className={`inline-flex h-11 w-11 items-center justify-center rounded-lg ${th.chip}`}
-                >
-                  <Icon size={20} />
-                </span>
-                <h3 className="mt-5 font-display text-xl font-semibold">
-                  {s.title}
-                </h3>
-                <p className={`mt-2 text-sm leading-relaxed ${th.sub}`}>{s.desc}</p>
+                <div className={`flex items-center gap-3 px-6 py-5 sm:px-7 ${th.head}`}>
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white">
+                    <Icon size={20} />
+                  </span>
+                  <h3 className="font-display text-lg font-semibold leading-snug">
+                    {s.title}
+                  </h3>
+                </div>
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <p className={`text-sm leading-relaxed ${th.sub}`}>{s.desc}</p>
                 <ul className="mt-5 flex-1 space-y-2.5 border-t border-current/10 pt-5">
                   {s.points.map((p) => (
                     <li key={p} className="flex items-start gap-2.5 text-sm font-medium leading-snug">
@@ -70,6 +71,7 @@ export default function ServiceCards() {
                     Details
                     <ArrowRight size={14} />
                   </a>
+                </div>
                 </div>
               </div>
             );

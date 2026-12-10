@@ -8,9 +8,13 @@ export type CardTheme = {
   text: string;
   sub: string;
   tick: string;
+  /** Dark title band at the top of the card (white text). */
+  head: string;
   chip: string;
   btn: string;
 };
+
+const HEAD = "bg-gradient-to-br from-[#10241E] to-[#26493E] text-white";
 
 export const CARD_THEMES: Record<"green" | "blue" | "gold" | "dark", CardTheme> = {
   green: {
@@ -18,6 +22,7 @@ export const CARD_THEMES: Record<"green" | "blue" | "gold" | "dark", CardTheme> 
     text: "text-ink",
     sub: "text-ink/70",
     tick: "bg-[#2E9E48] text-white",
+    head: HEAD,
     chip: "bg-white/70 text-[#1F7A38]",
     btn: "bg-ink text-white hover:bg-ink/90",
   },
@@ -26,6 +31,7 @@ export const CARD_THEMES: Record<"green" | "blue" | "gold" | "dark", CardTheme> 
     text: "text-ink",
     sub: "text-ink/70",
     tick: "bg-[#0EA5E9] text-white",
+    head: HEAD,
     chip: "bg-white/70 text-[#0B6FA3]",
     btn: "bg-ink text-white hover:bg-ink/90",
   },
@@ -34,6 +40,7 @@ export const CARD_THEMES: Record<"green" | "blue" | "gold" | "dark", CardTheme> 
     text: "text-ink",
     sub: "text-ink/70",
     tick: "bg-[#C98A0B] text-white",
+    head: HEAD,
     chip: "bg-white/70 text-[#8A5A00]",
     btn: "bg-ink text-white hover:bg-ink/90",
   },
@@ -42,6 +49,7 @@ export const CARD_THEMES: Record<"green" | "blue" | "gold" | "dark", CardTheme> 
     text: "text-white",
     sub: "text-white/75",
     tick: "bg-[#6FD08A] text-ink",
+    head: "bg-[#08130F] text-white",
     chip: "bg-white/15 text-white",
     btn: "bg-white text-ink hover:bg-white/90",
   },

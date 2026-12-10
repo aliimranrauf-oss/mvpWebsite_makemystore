@@ -101,10 +101,12 @@ export default function VerticalPage({ params }: Props) {
                 <a
                   key={t.name}
                   href={`/contact?service=ai-chatbot&package=${t.slug}`}
-                  className="flex flex-col rounded-xl2 card-glow-border p-6 transition-colors hover:!border-mint/60"
+                  className="flex flex-col overflow-hidden rounded-xl2 card-glow-border p-6 transition-colors hover:!border-mint/60"
                 >
-                  <p className="text-sm font-semibold text-ink">{t.name}</p>
-                  <p className="mt-2 font-display text-3xl font-semibold text-ink">{t.price}</p>
+                  <div className="-mx-6 -mt-6 mb-1 bg-gradient-to-br from-[#10241E] to-[#26493E] px-6 py-4 text-white">
+                    <p className="font-display text-lg font-semibold leading-snug">{t.name}</p>
+                  </div>
+                  <p className="mt-4 font-display text-3xl font-semibold text-ink">{t.price}</p>
                   <ul className="mt-4 flex-1 space-y-2">
                     {t.features.slice(0, 4).map((f) => (
                       <li key={f} className="flex items-start gap-2 text-sm text-muted">

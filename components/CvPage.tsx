@@ -24,13 +24,14 @@ const arabicFont = Noto_Sans_Arabic({
 // in every package group. Only the pricing cards use these.
 const LEVEL_THEME: Record<
   LevelId,
-  { card: string; text: string; sub: string; tick: string; chip: string; btn: string }
+  { card: string; text: string; sub: string; tick: string; head: string; chip: string; btn: string }
 > = {
   entry: {
     card: "bg-gradient-to-br from-[#EAF7EC] to-[#CBEAD1] border-[#B3DBBB]",
     text: "text-ink",
     sub: "text-ink/70",
     tick: "bg-[#2E9E48] text-white",
+    head: "bg-gradient-to-br from-[#10241E] to-[#26493E] text-white",
     chip: "bg-white/70 text-[#1F7A38]",
     btn: "bg-ink text-white hover:bg-ink/90",
   },
@@ -39,6 +40,7 @@ const LEVEL_THEME: Record<
     text: "text-ink",
     sub: "text-ink/70",
     tick: "bg-[#0EA5E9] text-white",
+    head: "bg-gradient-to-br from-[#10241E] to-[#26493E] text-white",
     chip: "bg-white/70 text-[#0B6FA3]",
     btn: "bg-ink text-white hover:bg-ink/90",
   },
@@ -47,6 +49,7 @@ const LEVEL_THEME: Record<
     text: "text-ink",
     sub: "text-ink/70",
     tick: "bg-[#C98A0B] text-white",
+    head: "bg-gradient-to-br from-[#10241E] to-[#26493E] text-white",
     chip: "bg-white/70 text-[#8A5A00]",
     btn: "bg-ink text-white hover:bg-ink/90",
   },
@@ -55,6 +58,7 @@ const LEVEL_THEME: Record<
     text: "text-white",
     sub: "text-white/75",
     tick: "bg-[#6FD08A] text-ink",
+    head: "bg-[#08130F] text-white",
     chip: "bg-white/15 text-white",
     btn: "bg-white text-ink hover:bg-white/90",
   },
@@ -316,12 +320,12 @@ export default function CvPage({
                               <div
                                 className={`flex h-full flex-col rounded-xl2 border p-5 shadow-sm transition-shadow hover:shadow-lg ${th.card} ${th.text}`}
                               >
-                                <div className="flex items-start justify-between gap-2">
+                                <div className={`-mx-5 -mt-5 flex items-start justify-between gap-2 rounded-t-[calc(1.25rem-1px)] px-5 py-3.5 ${th.head}`}>
                                   <div>
-                                    <p className="text-sm font-semibold">{l.label}</p>
-                                    <p className={`text-xs ${th.sub}`}>{l.years}</p>
+                                    <p className="text-base font-semibold leading-snug">{l.label}</p>
+                                    <p className="text-xs text-white/75">{l.years}</p>
                                   </div>
-                                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${th.chip}`}>
+                                  <span className="shrink-0 rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-semibold text-white">
                                     {t.packages.fixedBadge}
                                   </span>
                                 </div>

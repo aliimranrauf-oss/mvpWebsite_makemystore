@@ -171,10 +171,10 @@ export default function ChatbotCountryPage({ params }: Props) {
                     aria-label={`Choose ${t.name}, ${t.price}`}
                     className={`group flex h-full flex-col rounded-xl2 border p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint ${th.card} ${th.text}`}
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="text-sm font-semibold">{t.name}</p>
+                    <div className={`-mx-6 -mt-6 mb-1 flex items-center justify-between gap-3 rounded-t-[calc(1.25rem-1px)] px-6 py-4 ${th.head}`}>
+                      <p className="font-display text-lg font-semibold leading-snug">{t.name}</p>
                       {t.highlight && (
-                        <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${th.chip}`}>
+                        <span className="shrink-0 rounded-full bg-[#6FD08A] px-2.5 py-1 text-[11px] font-semibold text-ink">
                           Most popular
                         </span>
                       )}
