@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Zap, ShieldCheck, Github, ImagePlus } from "lucide-react";
 import CountUp from "./CountUp";
+
+const HEADLINE = "AI Chatbots That Answer Customers 24/7, Book Appointments & Sound Like You".split(" ");
 
 const container = {
   hidden: {},
@@ -45,31 +47,41 @@ export default function Hero() {
             AI Chatbot + Google + Website
           </motion.span>
 
-          <motion.h1
-            variants={fadeUp}
-            className="text-balance font-display text-3xl font-bold leading-[1.12] text-ink sm:text-5xl lg:text-[3.4rem]"
-          >
-            AI Chatbots That Answer Customers{" "}
-            <span className="relative inline-block text-mint">
-              24/7
-              <svg
-                className="absolute -bottom-1.5 left-0 w-full"
-                height="8"
-                viewBox="0 0 120 8"
-                fill="none"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M2 5.5C20 1 40 1 60 4C80 7 100 2 118 3"
-                  stroke="#2E9E48"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-            , Book Appointments &amp; Sound Like You
-          </motion.h1>
+          <h1 className="text-balance font-display text-3xl font-bold leading-[1.12] text-ink sm:text-5xl lg:text-[3.4rem]">
+            {HEADLINE.map((word, i) => (
+              <Fragment key={i}>
+                <span className="hero-word" style={{ animationDelay: `${150 + i * 80}ms` }}>
+                  {word === "24/7," ? (
+                    <>
+                      <span className="relative inline-block text-mint">
+                        24/7
+                        <svg
+                          className="absolute -bottom-1.5 left-0 w-full"
+                          height="8"
+                          viewBox="0 0 120 8"
+                          fill="none"
+                          preserveAspectRatio="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            className="hero-underline"
+                            pathLength={1}
+                            d="M2 5.5C20 1 40 1 60 4C80 7 100 2 118 3"
+                            stroke="#2E9E48"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </span>
+                      ,
+                    </>
+                  ) : (
+                    word
+                  )}
+                </span>{" "}
+              </Fragment>
+            ))}
+          </h1>
 
           <motion.p
             variants={fadeUp}
@@ -142,12 +154,8 @@ export default function Hero() {
           </motion.dl>
         </motion.div>
 
-        <motion.div
-          initial={{ x: 40, scale: 0.96 }}
-          animate={{ x: 0, scale: 1 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
-          className="relative mx-auto w-full max-w-lg lg:mx-0 lg:max-w-none"
-        >
+        <div className="hero-image-in relative mx-auto w-full max-w-lg lg:mx-0 lg:max-w-none">
+          <div className="hero-image-float">
           {!imgFailed && (
             <Image
               src="/hero-visual.png"
@@ -179,7 +187,8 @@ export default function Hero() {
               </p>
             </div>
           )}
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

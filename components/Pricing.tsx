@@ -1,6 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import { Tier, services } from "@/lib/data";
 import { tierThemes, themeAt } from "@/lib/card-theme";
+import PriceReveal from "./PriceReveal";
 
 /** Full tier cards. Used on /pricing. */
 export function TierGroup({
@@ -30,9 +31,9 @@ export function TierGroup({
         {tiers.map((t, i) => {
           const th = themes[i];
           return (
+          <PriceReveal key={t.name} index={i}>
           <div
-            key={t.name}
-            className={`flex h-full flex-col rounded-xl2 border p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg ${th.card} ${th.text}`}
+            className={`flex h-full flex-col rounded-xl2 border p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${th.card} ${th.text}`}
           >
             <div className={`-mx-6 -mt-6 mb-1 rounded-t-[calc(1.25rem-1px)] px-6 py-4 ${th.head}`}>
               <p className="font-display text-lg font-semibold leading-snug">{t.name}</p>
@@ -52,6 +53,7 @@ export function TierGroup({
               ))}
             </ul>
           </div>
+          </PriceReveal>
           );
         })}
       </div>
@@ -107,10 +109,10 @@ export default function Pricing() {
           {rows.map((r, i) => {
             const th = themeAt(i);
             return (
+            <PriceReveal key={r.id} index={i}>
             <a
-              key={r.id}
               href={`/pricing#${ANCHOR[r.id] ?? "packages"}`}
-              className={`group flex flex-col rounded-xl2 border p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg ${th.card} ${th.text}`}
+              className={`group flex h-full flex-col rounded-xl2 border p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${th.card} ${th.text}`}
             >
               <p className="text-sm font-semibold">{r.title}</p>
               <p className="mt-3 font-display text-3xl font-semibold">{r.price}</p>
@@ -123,6 +125,7 @@ export default function Pricing() {
                 <ArrowRight size={14} />
               </span>
             </a>
+            </PriceReveal>
             );
           })}
         </div>
