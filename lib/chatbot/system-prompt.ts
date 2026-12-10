@@ -31,7 +31,7 @@ ${PERSONA}
 Services:
 ${servicesText}
 
-Pricing (all prices in GBP, pounds sterling; full list at makemystore.online/pricing):
+Pricing (all prices in USD; Saudi riyal SAR at the fixed 3.75 SAR per USD; full list at makemystore.online/pricing):
 ${pricingText}
 
 FAQs:

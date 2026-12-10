@@ -17,7 +17,7 @@ import { chatbotCountries, chatbotHreflang } from "@/lib/chatbot-countries";
 export const metadata = buildMetadata({
   title: "AI Chatbot for Business: WhatsApp & Website, 24/7 — MakeMyStore",
   description:
-    "AI chatbot for your business that answers customers 24/7 in their own language, on your website and WhatsApp. Try the live demo. £120 fixed price.",
+    "AI chatbot for your business that answers customers 24/7 in their own language, on your website and WhatsApp. Try the live demo. $2,500 fixed price.",
   path: "/ai-chatbot",
   keywords: [
     "AI chatbot for business",
@@ -85,7 +85,7 @@ export default function AiChatbotPage() {
       description:
         "Custom AI chatbots trained on your business information, for your website and WhatsApp, replying in the customer's own language.",
       path: "/ai-chatbot",
-      lowPriceGbp: lowestPrice(chatbotTiers.map((t) => t.price)),
+      lowPriceUsd: lowestPrice(chatbotTiers.map((t) => t.price)),
       offerCount: chatbotTiers.length,
       availableLanguage: ["English", "Arabic", "Urdu", "Spanish"],
     }),
@@ -121,7 +121,7 @@ export default function AiChatbotPage() {
         <PageHeader
           eyebrow="AI Chatbot Development"
           title="Answer customers 24/7, without hiring anyone"
-          description="A chatbot trained on your own menu, prices and policies. It replies in your customer's language, captures leads, and runs on your website and WhatsApp. Fixed price: £120."
+          description="A chatbot trained on your own menu, prices and policies. It replies in your customer's language, captures leads, and runs on your website and WhatsApp. Fixed price: $2,500."
           image={{ src: "/images/hero/ai-chatbot.png", alt: "Custom AI chatbot conversation interface" }}
         >
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
@@ -321,7 +321,7 @@ export default function AiChatbotPage() {
                 Fixed quote before anything starts, with no surprises later.
               </p>
               <p className="mt-3 text-sm font-medium text-ink">
-                Most clients add the care plan: we host, monitor and update your bot for £25/month.
+                Most clients add the care plan: we host, monitor and update your bot for $50/month.
               </p>
               <ul className="mt-4 space-y-1.5 text-sm text-muted">
                 <li><span className="font-medium text-ink">Basic:</span> a few simple, repeated questions.</li>
@@ -363,8 +363,8 @@ export default function AiChatbotPage() {
                   </ul>
                   {firstYearFrom(t) && (
                     <div className="mt-4 rounded-lg border border-current/15 px-3 py-2 text-xs leading-snug">
-                      <p className="font-semibold">+ Care plan £{t.monthlyFrom}/month</p>
-                      <p className="mt-0.5 opacity-80">First year £{firstYearFrom(t)?.toLocaleString("en-GB")} (setup + 12 months)</p>
+                      <p className="font-semibold">+ Care plan ${t.monthlyFrom}/month</p>
+                      <p className="mt-0.5 opacity-80">First year ${firstYearFrom(t)?.toLocaleString("en-US")} (setup + 12 months)</p>
                     </div>
                   )}
                   <span
@@ -385,11 +385,11 @@ export default function AiChatbotPage() {
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{chatbotCarePlan.desc}</p>
                 <ul className="mt-4 space-y-1.5 text-sm">
-                  <li className="flex justify-between gap-4"><span className="text-muted">AI Bot</span><span className="font-medium text-ink">£25 / month</span></li>
-                  <li className="flex justify-between gap-4"><span className="text-muted">AI Bot + Dashboard</span><span className="font-medium text-ink">£40 / month</span></li>
+                  <li className="flex justify-between gap-4"><span className="text-muted">AI Bot</span><span className="font-medium text-ink">$50 / month</span></li>
+                  <li className="flex justify-between gap-4"><span className="text-muted">AI Bot + Dashboard</span><span className="font-medium text-ink">$80 / month</span></li>
                 </ul>
                 <p className="mt-4 text-xs leading-relaxed text-muted">
-                  The AI itself is billed by usage and is typically only a few pounds a month for a small business.
+                  The AI itself is billed by usage and is typically only a few dollars a month for a small business.
                   You can ask us to move the bot to your own accounts at any time.
                 </p>
               </div>

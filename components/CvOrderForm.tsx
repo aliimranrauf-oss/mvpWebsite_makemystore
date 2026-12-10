@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, AlertCircle } from "lucide-react";
-import { content, effectiveLevel, gbp, priceFor, type Lang, type LevelId } from "@/lib/cv-data";
+import { content, effectiveLevel, usd, priceFor, type Lang, type LevelId } from "@/lib/cv-data";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -84,7 +84,7 @@ export default function CvOrderForm({ lang = "en" }: { lang?: Lang }) {
     const selected = enPackages.find((p) => p.id === pkg);
     const billedLevel = selected ? effectiveLevel(selected, level) : level;
     const enLevel = content.en.form.levels.find((l) => l.value === level)?.label ?? level;
-    const fixedPrice = selected ? gbp(priceFor(selected, level)) : "-";
+    const fixedPrice = selected ? usd(priceFor(selected, level)) : "-";
     // Source tag saved in leads.source, e.g. "cv-card:all-in-one" or "cv-card:complete:executive"
     const source = origin
       ? `cv-${origin.type}:${origin.pkg}${origin.level ? `:${origin.level}` : ""}`
@@ -98,7 +98,7 @@ export default function CvOrderForm({ lang = "en" }: { lang?: Lang }) {
       `Lead origin: ${originText}`,
       `Package: ${selected?.name ?? pkg}`,
       `Career level: ${enLevel}${billedLevel !== level ? ` (billed at ${billedLevel})` : ""}`,
-      `Fixed price shown to customer: ${fixedPrice} GBP`,
+      `Fixed price shown to customer: ${fixedPrice} USD`,
       `Country targeted: ${get("country") || "-"}`,
       `Target role / industry: ${targetRole}`,
       `Deadline: ${get("deadline") || "-"}`,
@@ -284,7 +284,7 @@ export default function CvOrderForm({ lang = "en" }: { lang?: Lang }) {
             )}
           </div>
           <p className="font-display text-2xl font-semibold text-ink" aria-live="polite">
-            <bdi>{gbp(priceFor(selectedPkg, level))}</bdi>
+            <bdi>{usd(priceFor(selectedPkg, level))}</bdi>
           </p>
         </div>
       )}

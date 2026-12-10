@@ -18,7 +18,7 @@ const VALID_SOURCES = ["faq_chatbot", "ai_chatbot", "contact_page"] as const;
 type LeadSource = (typeof VALID_SOURCES)[number];
 
 // CV page leads carry exactly where they came from, e.g.
-//   cv-card:all-in-one            (clicked the £500 bundle card)
+//   cv-card:all-in-one            (clicked the $1,000 bundle card)
 //   cv-card:complete:executive    (clicked the Executive card of a package)
 //   cv-link:portfolio             (arrived via a ?package= link, e.g. from the chatbot)
 //   cv-form                       (used the form without clicking a card)

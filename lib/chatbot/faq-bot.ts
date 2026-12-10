@@ -8,7 +8,7 @@ import { demos } from "@/lib/demos";
 import { faqGroups } from "@/lib/faq-groups";
 import { siteFacts } from "@/lib/chatbot/site-facts";
 import { CONTACT_EMAIL, WHATSAPP_DISPLAY } from "@/lib/constants";
-import { content as cvContent, priceLine, gbp, priceRange } from "@/lib/cv-data";
+import { content as cvContent, priceLine, usd, priceRange } from "@/lib/cv-data";
 
 export type FaqBotReply = {
   text: string;
@@ -73,7 +73,7 @@ function buildEntries(): Entry[] {
     entries.push({
       keywords: kw,
       requires: CB_TERMS,
-      response: `Yes, we build AI chatbots for ${c.label} businesses. Prices are in GBP (Basic FAQ Bot ${chatbotTiers[0].price}, AI Bot ${chatbotTiers[1].price}, AI Bot + Dashboard ${chatbotTiers[2].price}).${c.currencyName !== "GBP" ? ` Local guide in ${c.currencyName}: Basic ${c.tierPrices["basic-faq-bot"]}, AI Bot ${c.tierPrices["ai-bot"]}, Dashboard ${c.tierPrices["ai-bot-dashboard"]}.` : ""} ${c.privacy.law}\n\nChannels, industries and FAQs for ${c.label}: /ai-chatbot/${c.slug}`,
+      response: `Yes, we build AI chatbots for ${c.label} businesses. Prices are in USD (Basic FAQ Bot ${chatbotTiers[0].price}, AI Bot ${chatbotTiers[1].price}, AI Bot + Dashboard ${chatbotTiers[2].price}). ${c.privacy.law}\n\nChannels, industries and FAQs for ${c.label}: /ai-chatbot/${c.slug}`,
     });
   }
 
@@ -95,7 +95,7 @@ function buildEntries(): Entry[] {
     {
       keywords: ["care plan", "monthly", "per month", "running cost", "ongoing", "hosting", "maintenance", "ai cost", "usage"],
       requires: CB_TERMS,
-      response: `${chatbotCarePlan.desc} AI Bot: £25 per month; AI Bot + Dashboard: £40 per month.\n\n${chatbotFaqs[6].a}`,
+      response: `${chatbotCarePlan.desc} AI Bot: $50 per month; AI Bot + Dashboard: $80 per month.\n\n${chatbotFaqs[6].a}`,
     },
     {
       keywords: ["price", "pricing", "cost", "how much", "rates", "cheap", "affordable", "budget", "packages", "plans"],
@@ -160,7 +160,7 @@ function buildEntries(): Entry[] {
   // phrase), so they never steal questions about the other services.
   const cvById = (id: string) => cvContent.en.packages.items.find((p) => p.id === id)!;
   const cvList = cvContent.en.packages.items.map((p) => `• ${p.name} — ${priceLine(p)}`).join("\n");
-  const pfPrice = gbp(cvById("portfolio").prices.entry);
+  const pfPrice = usd(cvById("portfolio").prices.entry);
   const levelsGuide = cvContent.en.packages.levels.map((l) => `• ${l.label} (${l.years})`).join("\n");
   const CV_TERMS = ["cv", "resume", "linkedin", "cover letter", "biography", "curriculum vitae"];
   const LINK = "/cv-writing#order";
@@ -177,7 +177,7 @@ function buildEntries(): Entry[] {
     {
       keywords: ["price", "pricing", "cost", "how much", "rates", "cheap", "affordable", "budget", "quote"],
       requires: PF_TERMS,
-      response: `The Portfolio Website package is a fixed ${pfPrice} at every career level. Prices are listed in GBP; tell us your preferred currency (SAR, AED, USD…) and we'll confirm the equivalent. No payment is taken until we've confirmed your order. If you also need a CV, CV & Cover Letter is ${priceLine(cvById("cv-cover-letter"))} (cover letter free). Order here: ${LINK} (choose "Portfolio Website").`,
+      response: `The Portfolio Website package is a fixed ${pfPrice} at every career level. Prices are listed in USD, and SAR is available at 3.75 SAR per USD. No payment is taken until we've confirmed your order. If you also need a CV, CV & Cover Letter is ${priceLine(cvById("cv-cover-letter"))} (cover letter free). Order here: ${LINK} (choose "Portfolio Website").`,
     },
     {
       keywords: ["how long", "delivery", "turnaround", "how fast", "timeline", "deadline", "urgent"],
@@ -224,14 +224,14 @@ function buildEntries(): Entry[] {
       response: `Our CV prices depend on your career level:\n\n${levelsGuide}\n\nCV & Cover Letter: ${priceLine(cvById("cv-cover-letter"))}\nLinkedIn: ${priceLine(cvById("linkedin"))}\nComplete Package: ${priceLine(cvById("complete"))}\n\nIf you're between two levels, pick the one that matches the role you're applying for. Choose yours here: /cv-writing#packages`,
     },
     {
-      keywords: ["all-in-one", "all in one", "career bundle", "limited offer", "500 package", "£500", "everything included"],
+      keywords: ["all-in-one", "all in one", "career bundle", "limited offer", "500 package", "$1,000", "everything included"],
       requires: ["price", "cost", "how much", "pricing", "rates", "package", "bundle", "offer", "include", "includes", "what"],
-      response: `The All-in-One Career Bundle is our limited offer: a fixed ${gbp(cvById("all-in-one").prices.entry)} at every career level. It includes every service on the page: CV, tailored cover letter, full LinkedIn optimisation, professional biography, a portfolio website, a free interview follow-up email and 11 months of free revisions. Order: ${LINK} (choose "All-in-One Career Bundle").`,
+      response: `The All-in-One Career Bundle is our limited offer: a fixed ${usd(cvById("all-in-one").prices.entry)} at every career level. It includes every service on the page: CV, tailored cover letter, full LinkedIn optimisation, professional biography, a portfolio website, a free interview follow-up email and 11 months of free revisions. Order: ${LINK} (choose "All-in-One Career Bundle").`,
     },
     {
       keywords: ["complete package", "complete cv", "cv and linkedin", "cv + linkedin", "bundle", "everything"],
       requires: ["price", "cost", "how much", "pricing", "rates", "package"],
-      response: `The Complete Package (CV, cover letter and LinkedIn) is fixed by level: ${priceLine(cvById("complete"))}. That saves £50 compared with buying the CV & Cover Letter and LinkedIn packages separately. Order: ${LINK}`,
+      response: `The Complete Package (CV, cover letter and LinkedIn) is fixed by level: ${priceLine(cvById("complete"))}. That saves $100 compared with buying the CV & Cover Letter and LinkedIn packages separately. Order: ${LINK}`,
     },
     {
       keywords: ["price", "pricing", "cost", "how much", "rates"],
@@ -254,7 +254,7 @@ function buildEntries(): Entry[] {
     {
       keywords: ["price", "pricing", "cost", "how much", "rates", "cheap", "affordable", "budget"],
       requires: CV_TERMS,
-      response: `Our CV prices are fixed and depend on your career level:\n\n${cvList}\n\nThe cover letter is free with CV packages. Prices are listed in GBP; tell us your preferred currency (SAR, AED, USD…) and we'll confirm the equivalent when we confirm your order.\n\nNot sure which level you are? Entry is 0–2 years, Professional 2–5, Senior 5–10, Executive 10+. Order here: ${LINK}`,
+      response: `Our CV prices are fixed and depend on your career level:\n\n${cvList}\n\nThe cover letter is free with CV packages. Prices are listed in USD (SAR is also available at 3.75 SAR per USD).\n\nNot sure which level you are? Entry is 0–2 years, Professional 2–5, Senior 5–10, Executive 10+. Order here: ${LINK}`,
     },
     {
       keywords: ["how long", "delivery", "turnaround", "how fast", "timeline", "deadline", "urgent"],
@@ -264,7 +264,7 @@ function buildEntries(): Entry[] {
     {
       keywords: ["pay", "payment", "currency", "sar", "aed", "usd", "dollar", "riyal", "dirham"],
       requires: CV_TERMS,
-      response: `Prices are listed in GBP. In the order form you can pick your preferred currency (SAR, AED, QAR, KWD, USD or GBP) and we'll confirm the equivalent and the payment options when we confirm your order. No payment is taken until we've confirmed your order and you've agreed. Payment is mainly by Payoneer invoice or payment link, with a secure Fiverr payment as an alternative.`,
+      response: `Prices are listed in US dollars (USD), and Saudi riyal (SAR) is available at the fixed rate of 3.75 SAR per USD. In the order form you can pick your preferred currency (SAR, AED, QAR, KWD, USD or GBP) and we'll confirm the equivalent and the payment options when we confirm your order. No payment is taken until we've confirmed your order and you've agreed. Payment is mainly by Payoneer invoice or payment link, with a secure Fiverr payment as an alternative.`,
     },
     {
       keywords: ["revision", "revisions", "edits", "update my", "changes after", "free updates", "11 months"],
@@ -555,14 +555,14 @@ function buildEntries(): Entry[] {
     .join("\n");
   entries.push({
     keywords: ["service", "services", "what do you offer", "what do you do", "what can you build"],
-    response: `Here's what we offer:\n\n${servicesSummary}\n• POS & Shop Management System (${posTiers[0].price}) — billing, stock and customer records for shops. See /pos-system\n\nAll prices are in GBP. Full pricing: /pricing\n\nWant details on one? Just ask.`,
+    response: `Here's what we offer:\n\n${servicesSummary}\n• POS & Shop Management System (${posTiers[0].price}) — billing, stock and customer records for shops. See /pos-system\n\nAll prices are in USD (SAR available). Full pricing: /pricing\n\nWant details on one? Just ask.`,
   });
 
   // Setup packages (Starter / Growth / Complete / Shop Complete + POS).
   entries.push({
     keywords: ["package", "packages", "~starter", "~growth", "~complete", "shop complete", "bundle", "google business profile price", "website price", "website cost", "store price", "which package"],
     requires: ["package", "packages", "starter", "growth", "complete", "bundle", "website", "store", "google business", "shop"],
-    response: `Our setup packages (fixed prices in GBP):\n${tierLines(setupTiers)}\n\nStarter gets you found on Google, Growth adds a full website or store, Complete adds the AI chatbot, and Shop Complete + POS adds billing and stock for shops. Extra pages, products or languages are quoted before work starts. Details: /business-setup · All prices: /pricing`,
+    response: `Our setup packages (fixed prices in USD):\n${tierLines(setupTiers)}\n\nStarter gets you found on Google, Growth adds a full website or store, Complete adds the AI chatbot, and Shop Complete + POS adds billing and stock for shops. Extra pages, products or languages are quoted before work starts. Details: /business-setup · All prices: /pricing`,
     suggestQuote: true,
   });
 
@@ -572,7 +572,7 @@ function buildEntries(): Entry[] {
   const posSummary = posTiers.map((t) => `${t.name}: ${t.price}`).join(", ");
   entries.push({
     keywords: ["price", "pricing", "cost", "how much", "rates", "budget"],
-    response: `Quick pricing overview (all prices in GBP):\n• Setup packages: ${setupSummary}\n• Chatbots: ${chatbotSummary}\n• POS & Shop Management: ${posSummary}\n• Care plan: £25 / month (optional)\n\nPrices are fixed for what is listed, and you get a written quote before any work starts. Everything on one page: /pricing`,
+    response: `Quick pricing overview (all prices in USD):\n• Setup packages: ${setupSummary}\n• Chatbots: ${chatbotSummary}\n• POS & Shop Management: ${posSummary}\n• Care plan: $50 / month (optional)\n\nPrices are fixed for what is listed, and you get a written quote before any work starts. Everything on one page: /pricing`,
   });
 
   // Small talk.

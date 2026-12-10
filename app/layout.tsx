@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter } from "next/font/google";
 import Script from "next/script";
 import dynamic from "next/dynamic";
 import CookieConsent from "@/components/CookieConsent";
+import CurrencyConverter from "@/components/CurrencyConverter";
 import "./globals.css";
 import { SITE_URL, SITE_NAME, GA_MEASUREMENT_ID, GTM_ID, CHATBOT_MODE, DEFAULT_OG_IMAGE, SOCIAL_LINKS, PHONE_E164 } from "@/lib/constants";
 
@@ -127,7 +128,7 @@ export default function RootLayout({
         { "@type": "Country", name: "Canada" },
         { "@type": "AdministrativeArea", name: "European Union" },
       ],
-      priceRange: "£120-£950+",
+      priceRange: "$240-$3,440+",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",
@@ -239,6 +240,7 @@ export default function RootLayout({
         {CHATBOT_MODE === "ai" && <AiChatBot />}
         {CHATBOT_MODE === "hybrid" && <HybridChatBot />}
         <CookieConsent />
+        <CurrencyConverter />
       </body>
     </html>
   );

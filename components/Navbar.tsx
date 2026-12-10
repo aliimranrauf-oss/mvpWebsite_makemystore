@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { NAV_LINKS } from "@/lib/constants";
+import CurrencySwitcher from "./CurrencySwitcher";
 
 type NavChild = { href: string; label: string };
 type NavItem = { href?: string; label: string; children?: NavChild[] };
@@ -89,12 +90,15 @@ export default function Navbar() {
           )}
         </nav>
 
-        <a
-          href="/contact"
-          className="hidden rounded-lg bg-mint px-4 py-2 text-sm font-semibold text-bg transition-transform hover:scale-[1.03] md:inline-block"
-        >
-          Start a project
-        </a>
+        <div className="hidden items-center gap-3 md:flex">
+          <CurrencySwitcher />
+          <a
+            href="/contact"
+            className="rounded-lg bg-mint px-4 py-2 text-sm font-semibold text-bg transition-transform hover:scale-[1.03]"
+          >
+            Start a project
+          </a>
+        </div>
 
         <button
           type="button"
@@ -160,6 +164,9 @@ export default function Navbar() {
                 </li>
               )
             )}
+            <li className="pt-3">
+              <CurrencySwitcher />
+            </li>
             <li className="pt-2">
               <a
                 href="/contact"

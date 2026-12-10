@@ -5,10 +5,8 @@
  * and local-currency price guide, so the pages are genuinely different (not the
  * same text with the country name swapped).
  *
- * PRICES: all business prices are in GBP (see chatbotTiers in lib/data.ts). The
- * USD / AUD / AED figures below are approximate guides at rough October 2026
- * rates (about $1.35, A$1.90 and AED 4.95 to the pound) and are labelled
- * "approx." on the page. Update them here if rates move a lot.
+ * PRICES: all business prices are in USD (see chatbotTiers in lib/data.ts). SAR is
+ * offered through the site-wide currency switch at the fixed 3.75 SAR per USD peg.
  *
  * PRIVACY COPY: describes what the law covers and how the bot is designed. It
  * deliberately does NOT claim legal compliance on the client's behalf.
@@ -62,7 +60,7 @@ export const chatbotCountries: CountryPage[] = [
     ogLocale: "en_GB",
     metaTitle: "AI Chatbot Development for UK Businesses — MakeMyStore",
     metaDescription:
-      "Custom AI chatbot for UK businesses, on your website and WhatsApp. Answers enquiries out of hours, books leads, built around UK GDPR. Fixed price: £120.",
+      "Custom AI chatbot for UK businesses, on your website and WhatsApp. Answers enquiries out of hours, books leads, built around UK GDPR. Fixed price: $2,500.",
     keywords: [
       "AI chatbot for UK businesses",
       "WhatsApp chatbot UK",
@@ -86,7 +84,7 @@ export const chatbotCountries: CountryPage[] = [
       },
       {
         title: "WhatsApp Business",
-        desc: "Many UK customers already message businesses on WhatsApp. We connect your bot to your WhatsApp number (+£95), so it answers there too and passes anything tricky to you.",
+        desc: "Many UK customers already message businesses on WhatsApp. We connect your bot to your WhatsApp number (+$190), so it answers there too and passes anything tricky to you.",
       },
       {
         title: "Out-of-hours lead capture",
@@ -102,15 +100,15 @@ export const chatbotCountries: CountryPage[] = [
       { title: "Plumbers, electricians and trades", ask: "“Can someone come out today? Is there a call-out charge?”" },
       { title: "Independent online shops", ask: "“Where's my parcel? What's your returns policy?”" },
     ],
-    currencyName: "GBP",
+    currencyName: "USD",
     tierPrices: {
-      "basic-faq-bot": "£120",
-      "ai-bot": "£480",
-      "ai-bot-dashboard": "£950",
+      "basic-faq-bot": "$240",
+      "ai-bot": "$2,500",
+      "ai-bot-dashboard": "$3,440",
     },
-    addonNote: "WhatsApp connection: +£95.",
+    addonNote: "WhatsApp connection: +$190.",
     priceNote:
-      "Prices are in pounds sterling. You get a fixed quote before anything starts, with no surprises later.",
+      "Prices are in US dollars (SAR available at 3.75 SAR per USD). You get a fixed quote before anything starts, with no surprises later.",
     privacy: {
       heading: "Privacy and UK GDPR",
       law: "UK GDPR and the Data Protection Act 2018",
@@ -126,15 +124,15 @@ export const chatbotCountries: CountryPage[] = [
     faqs: [
       {
         q: "Can the chatbot answer on WhatsApp for my UK business?",
-        a: "Yes. Every bot includes the website chat widget, and a WhatsApp connection is an add-on (+£95). Customers message your number and the bot replies using your information, and passes anything it can't answer to you. WhatsApp's own messaging charges may apply, and we explain those in your quote.",
+        a: "Yes. Every bot includes the website chat widget, and a WhatsApp connection is an add-on (+$190). Customers message your number and the bot replies using your information, and passes anything it can't answer to you. WhatsApp's own messaging charges may apply, and we explain those in your quote.",
       },
       {
         q: "Is the chatbot UK GDPR compliant?",
         a: "Compliance depends on how your business uses the bot, so we can't promise it on your behalf. What we do is keep data collection minimal, make the bot answer only from information you supply, and tell you what to cover in your privacy notice. For sector-specific questions, check the ICO's guidance or a data protection adviser.",
       },
       {
-        q: "How much does an AI chatbot cost in pounds?",
-        a: "Basic FAQ bots start at £120, AI bots run £480 to £950, and AI Bot + Dashboard starts at £950. Optional care plans are £25 to £65 a month. The fixed quote you receive before we start is what counts.",
+        q: "How much does an AI chatbot cost?",
+        a: "Basic FAQ bots start at $240, the AI Bot is $2,500, and AI Bot + Dashboard is $3,440. Optional care plans are $50 to $80 a month. The fixed quote you receive before we start is what counts.",
       },
       {
         q: "Can I change opening hours for bank holidays myself?",
@@ -158,7 +156,7 @@ export const chatbotCountries: CountryPage[] = [
     ogLocale: "en_US",
     metaTitle: "AI Chatbot Development for US Businesses — MakeMyStore",
     metaDescription:
-      "Custom AI chatbot for US small businesses: instant answers on your website, lead and appointment capture, optional WhatsApp and text follow-up. Fixed price from about $160 (£120).",
+      "Custom AI chatbot for US small businesses: instant answers on your website, lead and appointment capture, optional WhatsApp and text follow-up. Fixed price: $2,500.",
     keywords: [
       "AI chatbot for small business",
       "custom AI chatbot developer USA",
@@ -171,7 +169,7 @@ export const chatbotCountries: CountryPage[] = [
     eyebrow: "AI Chatbots for US Businesses",
     h1: "An AI chatbot for your US business that turns website visitors into booked appointments",
     intro:
-      "A chatbot trained on your services, pricing and policies. It answers visitors instantly, captures leads and appointment requests, and can follow up on WhatsApp. Priced in pounds sterling with a dollar guide, quoted before we start, and your content stays yours.",
+      "A chatbot trained on your services, pricing and policies. It answers visitors instantly, captures leads and appointment requests, and can follow up on WhatsApp. Priced in US dollars, quoted before we start, and your content stays yours.",
     channelsHeading: "How US businesses use it",
     channelsIntro:
       "In the US the website is usually the first stop, so the focus is on turning a visit into a lead before the visitor clicks away.",
@@ -186,7 +184,7 @@ export const chatbotCountries: CountryPage[] = [
       },
       {
         title: "English and Spanish",
-        desc: "The AI Bot replies in the language the visitor writes in, including Spanish and English, and switches mid-conversation. A WhatsApp connection (+£95, about $130) is available for customers who prefer it.",
+        desc: "The AI Bot replies in the language the visitor writes in, including Spanish and English, and switches mid-conversation. A WhatsApp connection (+$190) is available for customers who prefer it.",
       },
     ],
     industriesHeading: "Typical US use cases",
@@ -200,13 +198,13 @@ export const chatbotCountries: CountryPage[] = [
     ],
     currencyName: "USD",
     tierPrices: {
-      "basic-faq-bot": "approx. $160",
-      "ai-bot": "approx. $650",
-      "ai-bot-dashboard": "approx. $1,300",
+      "basic-faq-bot": "$240",
+      "ai-bot": "$2,500",
+      "ai-bot-dashboard": "$3,440",
     },
-    addonNote: "WhatsApp connection: +£95 (about $130). Text (SMS) follow-up is quoted separately.",
+    addonNote: "WhatsApp connection: +$190. Text (SMS) follow-up is quoted separately.",
     priceNote:
-      "Our prices are set in pounds sterling. The dollar figures are a rough guide at recent exchange rates and will move a little. You get a fixed quote before anything starts.",
+      "Prices are in US dollars. You get a fixed quote before anything starts.",
     privacy: {
       heading: "Privacy, CCPA and texting rules",
       law: "CCPA/CPRA and state privacy laws",
@@ -222,7 +220,7 @@ export const chatbotCountries: CountryPage[] = [
     faqs: [
       {
         q: "Can the chatbot send text messages to my customers?",
-        a: "Not by default. Every bot includes website chat, and WhatsApp is available as an add-on (+£95, about $130). Text (SMS) follow-up can be built as a custom add-on, quoted separately once we know which provider you use. US texting rules require customer consent, so we set it up with that in mind.",
+        a: "Not by default. Every bot includes website chat, and WhatsApp is available as an add-on (+$190). Text (SMS) follow-up can be built as a custom add-on, quoted separately once we know which provider you use. US texting rules require customer consent, so we set it up with that in mind.",
       },
       {
         q: "Is the chatbot HIPAA compliant?",
@@ -234,7 +232,7 @@ export const chatbotCountries: CountryPage[] = [
       },
       {
         q: "How much does an AI chatbot cost?",
-        a: "Prices are set in pounds sterling. Basic FAQ bots start at £120 (about $160), AI bots run £480 to £950 (about $650 to $1,300), and AI Bot + Dashboard starts at £950 (about $1,300). Optional care plans are £25 to £65 a month. Dollar figures move with exchange rates. You get a fixed quote before anything starts.",
+        a: "Basic FAQ bots start at $240, the AI Bot is $2,500, and AI Bot + Dashboard is $3,440. Optional care plans are $50 to $80 a month. Prices are in US dollars. You get a fixed quote before anything starts.",
       },
       {
         q: "Can it talk to Spanish-speaking customers?",
@@ -254,7 +252,7 @@ export const chatbotCountries: CountryPage[] = [
     ogLocale: "en_AU",
     metaTitle: "AI Chatbot Development for Australian Businesses — MakeMyStore",
     metaDescription:
-      "Custom AI chatbot for Australian businesses. Answers customers on your website around the clock, captures leads and bookings, optional WhatsApp. Fixed price from about A$230.",
+      "Custom AI chatbot for Australian businesses. Answers customers on your website around the clock, captures leads and bookings, optional WhatsApp. Fixed price: $2,500.",
     keywords: [
       "AI chatbot for Australian businesses",
       "AI chatbot developer Australia",
@@ -282,7 +280,7 @@ export const chatbotCountries: CountryPage[] = [
       },
       {
         title: "Optional WhatsApp",
-        desc: "If your customers use it, a WhatsApp connection is available (+£95, about A$180). Every bot includes the website widget as standard.",
+        desc: "If your customers use it, a WhatsApp connection is available (+$190). Every bot includes the website widget as standard.",
       },
     ],
     industriesHeading: "Typical Australian use cases",
@@ -294,15 +292,15 @@ export const chatbotCountries: CountryPage[] = [
       { title: "Vets and pet services", ask: "“Do you take emergencies? How much is a puppy vaccination?”" },
       { title: "Online shops and local retailers", ask: "“Do you ship to WA? How long does delivery take?”" },
     ],
-    currencyName: "AUD",
+    currencyName: "USD",
     tierPrices: {
-      "basic-faq-bot": "approx. A$230",
-      "ai-bot": "approx. A$910",
-      "ai-bot-dashboard": "approx. A$1,800",
+      "basic-faq-bot": "$240",
+      "ai-bot": "$2,500",
+      "ai-bot-dashboard": "$3,440",
     },
-    addonNote: "WhatsApp connection: +£95 (about A$180).",
+    addonNote: "WhatsApp connection: +$190.",
     priceNote:
-      "Our prices are set in pounds sterling. The Australian dollar figures are a rough guide at recent exchange rates and will move a little. You get a fixed quote before anything starts.",
+      "Prices are in US dollars. You get a fixed quote before anything starts.",
     privacy: {
       heading: "Privacy Act and the Australian Privacy Principles",
       law: "Privacy Act 1988 and the Australian Privacy Principles (APPs)",
@@ -322,7 +320,7 @@ export const chatbotCountries: CountryPage[] = [
       },
       {
         q: "How much does an AI chatbot cost in Australian dollars?",
-        a: "Pricing is set in pounds sterling: Basic FAQ bots are £120, AI bots £480 and the dashboard version £950. At recent exchange rates that is roughly A$230, A$910 and A$1,800. Rates move, so treat the AUD figures as a guide. The fixed quote you receive before we start is what counts.",
+        a: "Basic FAQ bots are $240, the AI Bot is $2,500 and the dashboard version is $3,440, all in US dollars. The fixed quote you receive before we start is what counts.",
       },
       {
         q: "Does the Privacy Act apply to my business?",
@@ -346,7 +344,7 @@ export const chatbotCountries: CountryPage[] = [
     ogLocale: "en_GB",
     metaTitle: "Arabic & English AI Chatbot for UAE Businesses — MakeMyStore",
     metaDescription:
-      "Custom AI chatbot for UAE businesses that replies in Arabic and English on WhatsApp and your website. Trained on your menu, services and prices. Fixed price from about AED 600.",
+      "Custom AI chatbot for UAE businesses that replies in Arabic and English on WhatsApp and your website. Trained on your menu, services and prices. Fixed price: $2,500.",
     keywords: [
       "Arabic AI chatbot UAE",
       "WhatsApp chatbot Dubai",
@@ -366,7 +364,7 @@ export const chatbotCountries: CountryPage[] = [
     channels: [
       {
         title: "WhatsApp first",
-        desc: "WhatsApp is a main way people contact businesses across the UAE. The WhatsApp connection (+£95, about AED 470) puts your bot where customers already are, with the website widget alongside it.",
+        desc: "WhatsApp is a main way people contact businesses across the UAE. The WhatsApp connection (+$190) puts your bot where customers already are, with the website widget alongside it.",
       },
       {
         title: "Arabic, English and more in one bot",
@@ -386,15 +384,15 @@ export const chatbotCountries: CountryPage[] = [
       { title: "Car rental and auto services", ask: "“What's the deposit? Can you deliver to the airport?”" },
       { title: "Gyms and wellness studios", ask: "“What are the membership prices? Do you have ladies-only classes?”" },
     ],
-    currencyName: "AED",
+    currencyName: "USD",
     tierPrices: {
-      "basic-faq-bot": "approx. AED 600",
-      "ai-bot": "approx. AED 2,400",
-      "ai-bot-dashboard": "approx. AED 4,700",
+      "basic-faq-bot": "$240",
+      "ai-bot": "$2,500",
+      "ai-bot-dashboard": "$3,440",
     },
-    addonNote: "WhatsApp connection: +£95 (about AED 470).",
+    addonNote: "WhatsApp connection: +$190.",
     priceNote:
-      "Our prices are set in pounds sterling. The dirham figures use a recent rate of about 4.95 dirhams to the pound, rounded, and will move a little. You get a fixed quote before anything starts.",
+      "Prices are in US dollars, and you can switch the site to Saudi riyals (SAR). You get a fixed quote before anything starts.",
     privacy: {
       heading: "Privacy and the UAE PDPL",
       law: "UAE Federal Decree-Law No. 45 of 2021 (PDPL)",
@@ -410,11 +408,11 @@ export const chatbotCountries: CountryPage[] = [
     faqs: [
       {
         q: "Can the chatbot reply in Arabic and English on WhatsApp?",
-        a: "Yes. The AI Bot replies in whichever language the customer writes in, including Arabic and English, and switches when they do. The WhatsApp connection is an add-on (+£95, about AED 470). WhatsApp's own messaging charges may apply, and we explain those in your quote.",
+        a: "Yes. The AI Bot replies in whichever language the customer writes in, including Arabic and English, and switches when they do. The WhatsApp connection is an add-on (+$190). WhatsApp's own messaging charges may apply, and we explain those in your quote.",
       },
       {
-        q: "How much does an AI chatbot cost in dirhams?",
-        a: "Pricing is set in pounds sterling: Basic FAQ bots are £120, AI bots £480 and the dashboard version £950. At about 4.95 dirhams to the pound, that is roughly AED 600, AED 2,400 and AED 4,700. You get a fixed quote before anything starts.",
+        q: "How much does an AI chatbot cost?",
+        a: "Basic FAQ bots are $240, the AI Bot is $2,500 and the dashboard version is $3,440. You can switch the site to Saudi riyals (SAR) to see the equivalent. You get a fixed quote before anything starts.",
       },
       {
         q: "Can I change Ramadan hours and offers myself?",

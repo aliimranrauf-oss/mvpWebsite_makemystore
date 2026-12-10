@@ -44,10 +44,10 @@ export const CHATBOT_MODE: "faq" | "ai" | "hybrid" | "off" =
 
 // Your WhatsApp number in international format without + or spaces (e.g. "447700900123").
 // Leave empty to hide the "Chat on WhatsApp" buttons.
-export const WHATSAPP_NUMBER = "441234567899";
+export const WHATSAPP_NUMBER = "447988523441";
 // Same number in readable E.164 form, used in schema.org contactPoint.
-export const WHATSAPP_DISPLAY = "+44 1234 567899";
-export const PHONE_E164 = "+441234567899";
+export const WHATSAPP_DISPLAY = "+44 7988 523441";
+export const PHONE_E164 = "+447988523441";
 
 // YouTube walkthrough on /ai-chatbot. To get a VideoObject rich result in Google,
 // fill in uploadDate (YYYY-MM-DD, the day the video was published) and make sure

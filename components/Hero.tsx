@@ -42,16 +42,16 @@ export default function Hero() {
             className="mb-5 inline-flex items-center gap-1.5 rounded-full bg-mint/10 px-3 py-1.5 text-xs font-semibold text-mint"
           >
             <Sparkles size={12} />
-            Google + Website + AI Chatbot
+            AI Chatbot + Google + Website
           </motion.span>
 
           <motion.h1
             variants={fadeUp}
-            className="text-balance font-display text-4xl font-bold leading-[1.12] text-ink sm:text-5xl lg:text-[3.4rem]"
+            className="text-balance font-display text-3xl font-bold leading-[1.12] text-ink sm:text-5xl lg:text-[3.4rem]"
           >
-            Get found on Google,{" "}
+            AI Chatbots That Answer Customers{" "}
             <span className="relative inline-block text-mint">
-              sell online
+              24/7
               <svg
                 className="absolute -bottom-1.5 left-0 w-full"
                 height="8"
@@ -68,16 +68,18 @@ export default function Hero() {
                 />
               </svg>
             </span>
-            , and answer customers automatically
+            , Book Appointments &amp; Sound Like You
           </motion.h1>
 
           <motion.p
             variants={fadeUp}
-            className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted"
+            className="mt-6 max-w-[52ch] text-base leading-relaxed text-muted sm:text-lg"
           >
-            We set up your Google Business Profile, build your website or
-            online store, and add an AI chatbot that answers customers on
-            your website and WhatsApp 24/7. You own everything from day one.
+            We build smart AI chatbots for your website and WhatsApp that reply
+            in your brand voice, book appointments, and let you control prices
+            and information from a simple dashboard — no coding needed. We can
+            also set up your Google Business Profile and website so customers
+            find you easily. You own everything from day one.
           </motion.p>
 
           <motion.div

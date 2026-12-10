@@ -11,7 +11,7 @@ export type FaqGroupData = { id: string; title: string; items: FaqItem[] };
 export const pricingFaqs: FaqItem[] = [
   {
     q: "What currency are your prices in?",
-    a: "All prices are in pounds sterling (GBP). If you would rather pay in another currency, such as USD, AED or SAR, tell us when you order and we confirm the equivalent before you pay. Local-currency figures on our country pages are rough guides only.",
+    a: "Prices are in US dollars (USD). Saudi riyal (SAR) is also available at the fixed rate of 3.75 SAR per USD, for example $2,500 is SAR 9,375. If you would rather pay in another currency, tell us when you order and we confirm the equivalent before you pay.",
   },
   {
     q: "Are the prices fixed or estimates?",
@@ -23,7 +23,7 @@ export const pricingFaqs: FaqItem[] = [
   },
   {
     q: "Is there a monthly fee?",
-    a: "Only if you want one. Setup is a one-time price. The care plan is optional, is £25 a month, and covers updates, fixes and monitoring. The POS is a one-time build with no forced monthly licence.",
+    a: "Only if you want one. Setup is a one-time price. The care plan is optional, is $50 a month, and covers updates, fixes and monitoring. The POS is a one-time build with no forced monthly licence.",
   },
   {
     q: "How do I pay?",

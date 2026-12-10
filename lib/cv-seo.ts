@@ -30,7 +30,7 @@ const SEO = {
     title: "CV Writing in Dubai, Abu Dhabi & Saudi Arabia | MakeMyStore",
     // 146 characters: fits Google's description width.
     description:
-      "Professional CV writing for Dubai, Abu Dhabi, Riyadh & the Gulf. ATS-friendly CV, free cover letter, LinkedIn & portfolio. Fixed prices from £100.",
+      "Professional CV writing for Dubai, Abu Dhabi, Riyadh & the Gulf. ATS-friendly CV, free cover letter, LinkedIn & portfolio. Fixed prices from $200.",
     // Google ignores the keywords tag; kept short for other engines only.
     keywords: [
       "CV writing Dubai",
@@ -51,7 +51,7 @@ const SEO = {
   ar: {
     title: "كتابة السيرة الذاتية في دبي وأبوظبي والسعودية | MakeMyStore",
     description:
-      "كتابة سيرة ذاتية احترافية لدبي وأبوظبي والرياض ودول الخليج. سيرة متوافقة مع ATS وخطاب تقديم مجاني وLinkedIn. أسعار ثابتة من £100.",
+      "كتابة سيرة ذاتية احترافية لدبي وأبوظبي والرياض ودول الخليج. سيرة متوافقة مع ATS وخطاب تقديم مجاني وLinkedIn. أسعار ثابتة من $200.",
     keywords: [
       "كتابة السيرة الذاتية دبي",
       "كتابة سيرة ذاتية أبوظبي",
@@ -137,7 +137,7 @@ export function cvJsonLd(lang: Lang) {
       inLanguage: lang,
       availableLanguage: ["English", "Arabic"],
       parentOrganization: { "@id": `${SITE_URL}/#organization` },
-      priceRange: `£${Math.min(...lows)}-£${Math.max(...highs)}`,
+      priceRange: `$${Math.min(...lows)}-$${Math.max(...highs)}`,
       // Countries and the four cities this page targets.
       areaServed: [
         ...COUNTRIES.map((n) => ({ "@type": "Country", name: n })),
@@ -151,13 +151,13 @@ export function cvJsonLd(lang: Lang) {
           return {
             "@type": "Offer",
             itemOffered: { "@type": "Service", name: p.name, description: p.tagline },
-            priceCurrency: "GBP",
+            priceCurrency: "USD",
             ...(r.low === r.high
               ? { price: r.low }
               : {
                   priceSpecification: {
                     "@type": "PriceSpecification",
-                    priceCurrency: "GBP",
+                    priceCurrency: "USD",
                     minPrice: r.low,
                     maxPrice: r.high,
                   },

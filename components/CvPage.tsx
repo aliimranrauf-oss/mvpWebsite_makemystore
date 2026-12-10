@@ -9,7 +9,7 @@ import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import CvOrderForm from "@/components/CvOrderForm";
 import Image from "next/image";
-import { content, gbp, packageLevels, bundleValueRange, type Lang, type LevelId } from "@/lib/cv-data";
+import { content, usd, packageLevels, bundleValueRange, type Lang, type LevelId } from "@/lib/cv-data";
 
 // Arabic font is only loaded on this route (the rest of the site is unaffected).
 const arabicFont = Noto_Sans_Arabic({
@@ -231,16 +231,16 @@ export default function CvPage({
                         <p className="text-xs text-white/75">
                           {t.packages.worth}{" "}
                           <bdi className="line-through decoration-amber-300/80">
-                            {gbp(bundleValue.low)}–{gbp(bundleValue.high)}
+                            {usd(bundleValue.low)}–{usd(bundleValue.high)}
                           </bdi>{" "}
                           {t.packages.separately}
                         </p>
                         <p className="mt-3 font-display text-5xl font-semibold sm:text-6xl">
-                          <bdi>{gbp(bundlePrice)}</bdi>
+                          <bdi>{usd(bundlePrice)}</bdi>
                         </p>
                         <p className="mt-1 text-xs font-medium text-amber-200">{t.packages.fixedBadge}</p>
                         <p className="mx-auto mt-3 inline-block rounded-full bg-amber-300/20 px-3 py-1 text-xs font-semibold text-amber-100">
-                          {t.packages.saveUpTo} <bdi>{gbp(bundleValue.high - bundlePrice)}</bdi>
+                          {t.packages.saveUpTo} <bdi>{usd(bundleValue.high - bundlePrice)}</bdi>
                         </p>
                         <a
                           href="#order"
@@ -326,7 +326,7 @@ export default function CvPage({
                                   </span>
                                 </div>
                                 <p className="mt-4 font-display text-4xl font-semibold">
-                                  <bdi>{gbp(p.prices[l.id])}</bdi>
+                                  <bdi>{usd(p.prices[l.id])}</bdi>
                                 </p>
 
                                 {p.cardPoints && (
@@ -388,7 +388,7 @@ export default function CvPage({
               <p className="mt-4 text-muted">{t.portfolio.intro}</p>
               <p className="mt-5 flex items-baseline gap-2">
                 <span className="font-display text-3xl font-semibold text-ink">
-                  <bdi>{gbp(portfolioPrice)}</bdi>
+                  <bdi>{usd(portfolioPrice)}</bdi>
                 </span>
                 <span className="text-xs font-medium text-mint">{t.packages.fixedBadge}</span>
               </p>

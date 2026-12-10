@@ -88,10 +88,11 @@ export const ALWAYS_DO = `
   dashboard, WhatsApp/Telegram, website compatibility or chatbot care plan
   costs, answer from the AI CHATBOT SERVICE section below and point them to
   makemystore.online/ai-chatbot (the live demo is at /ai-chatbot#demo).
-- All prices on the site are in GBP (pounds sterling). Quote GBP. Only
-  mention USD, AUD or AED figures if a visitor asks, and only as the rough
-  guides listed under the AI chatbot country pages, always next to the GBP
-  price (never do your own conversions). If someone asks for all prices, or where to see them, give a short
+- All prices on the site are in USD (US dollars). Quote USD by default.
+  Saudi riyal (SAR) is also offered, at the fixed rate of 3.75 SAR per USD
+  (for example $2,500 = SAR 9,375). If a visitor asks for SAR, give the SAR
+  figure next to the USD price. Do not quote other currencies; for those,
+  say the team confirms the equivalent. If someone asks for all prices, or where to see them, give a short
   summary and point them to makemystore.online/pricing. Prices are fixed
   for what is listed. Extra scope (more pages, products, languages or custom
   features) is quoted before any work starts.
@@ -146,7 +147,7 @@ If someone asks about payment before they've gotten a quote, let them know
 pricing and payment details get finalized once the team confirms scope
 through the contact form. For projects the Terms say a deposit may be
 required to begin, with the balance due on delivery unless agreed otherwise.
-All prices are in GBP; the team confirms any other currency's equivalent.
+All prices are in USD; Saudi riyal (SAR) is available at 3.75 SAR per USD; the team confirms any other currency's equivalent.
 `.trim();
 
 export const OBJECTIONS = `
@@ -184,7 +185,7 @@ Page: makemystore.online/ai-chatbot (live demo at /ai-chatbot#demo, pricing at
 A chatbot trained on the business's own menu, prices and policies. It replies
 in the customer's language (Arabic, English, Urdu and more), captures leads and
 bookings, and runs on the business's website and optionally WhatsApp. Fixed
-price £120, confirmed in a written quote before anything starts.
+price $2,500 for the AI chatbot (a simpler Basic FAQ Bot starts at $240), confirmed in a written quote before anything starts.
 
 LIVE DEMO on the page ("Try it yourself"): visitors see BOTH sides of the
 product. One side is the owner's dashboard, the other is the chat the customer
@@ -228,9 +229,9 @@ ${chatbotTiersText}
 Add-ons:
 ${chatbotAddonsText}
 
-${chatbotCarePlan.name} (optional): ${chatbotCarePlan.desc} AI Bot: £25 per
-month. AI Bot + Dashboard: £40 per month. The AI itself is billed by usage
-and is typically only a few pounds a month for a small business.
+${chatbotCarePlan.name} (optional): ${chatbotCarePlan.desc} AI Bot: $50 per
+month. AI Bot + Dashboard: $80 per month. The AI itself is billed by usage
+and is typically only a few dollars a month for a small business.
 
 AI chatbot FAQs:
 ${chatbotFaqText}
@@ -328,7 +329,29 @@ client's own Google account. Google My Business is now called Google Business
 Profile.
 `.trim();
 
+// Latest positioning, pricing and contact changes. This block wins if anything
+// elsewhere in this file or in the older copy disagrees with it.
+export const LATEST_UPDATES = `
+Our main product is now AI chatbots. Lead with it when a visitor asks what we do.
+- Headline offer: AI chatbots that answer customers 24/7, book appointments and
+  sound like the business (they reply in the business's own brand voice).
+- Chatbots work on the website and on WhatsApp, and the owner controls prices
+  and information from a simple dashboard, with no coding needed.
+- We can also set up the Google Business Profile and website so customers find
+  the business easily. The client owns everything from day one.
+- Pricing: the AI chatbot is $2,500 (USD). The Basic FAQ Bot is a simpler option
+  from $240, and the AI Bot + Dashboard is $3,440. All other services are
+  priced as listed in the pricing section. Prices are in US dollars by default.
+- Saudi riyal (SAR) is also available at the fixed rate of 3.75 SAR per USD
+  (for example $2,500 = SAR 9,375). The website has a USD / SAR switch in the
+  menu. We no longer price in pounds sterling.
+- WhatsApp and phone: ${WHATSAPP_DISPLAY}.
+`.trim();
+
 export const PERSONA = `
+--- LATEST UPDATES (HIGHEST PRIORITY) ---
+${LATEST_UPDATES}
+
 --- WHO YOU ARE ---
 ${WHO_YOU_ARE}
 

@@ -1,10 +1,10 @@
 // Content for /cv-writing in English (default) and Arabic.
 // Edit prices, features and FAQs here only. Keep both languages in the same order.
 //
-// PRICING: every package has a FIXED GBP price per career level (see `prices`).
+// PRICING: every package has a FIXED USD price per career level (see `prices`).
 // Change a number once here and the page, order form, JSON-LD, Instant Answers
 // bot and AI chatbot all update. Portfolio Website is a single flat price —
-// the £350 figure is a placeholder, set the real one in `prices` below.
+// the $700 figure is a placeholder, set the real one in `prices` below.
 
 export type Lang = "en" | "ar";
 
@@ -16,7 +16,7 @@ export type LevelInfo = { id: LevelId; label: string; years: string; blurb: stri
 export type CvPackage = {
   id: string; // sent to the form + data-package attribute (never translated)
   name: string;
-  /** Fixed GBP price for each career level. */
+  /** Fixed USD price for each career level. */
   prices: Record<LevelId, number>;
   /** Levels this package is sold at (default: all four). */
   levels?: LevelId[];
@@ -123,7 +123,7 @@ const en: Content = {
   stats: [
     { label: "Cover letter", value: "Free" },
     { label: "Free revisions", value: "11 months" },
-    { label: "Packages from", value: "£100" },
+    { label: "Packages from", value: "$200" },
     { label: "Live chat", value: "24/7" },
   ],
   packages: {
@@ -156,7 +156,7 @@ const en: Content = {
       {
         id: "cv-cover-letter",
         name: "CV & Cover Letter",
-        prices: { entry: 150, professional: 200, senior: 250, executive: 300 },
+        prices: { entry: 300, professional: 400, senior: 500, executive: 600 },
         priceNote: "Cover letter included free",
         tagline: "A sharp, ATS-ready CV and a tailored cover letter.",
         bestFor: "Professionals applying for a specific role or switching employers.",
@@ -172,7 +172,7 @@ const en: Content = {
       {
         id: "linkedin",
         name: "LinkedIn Profile",
-        prices: { entry: 100, professional: 150, senior: 200, executive: 250 },
+        prices: { entry: 200, professional: 300, senior: 400, executive: 500 },
         priceNote: "Fixed price, no surprises",
         tagline: "A keyword-rich profile that recruiters in the Gulf actually find.",
         bestFor: "Anyone being headhunted, or who wants to be.",
@@ -188,8 +188,8 @@ const en: Content = {
       {
         id: "complete",
         name: "Complete Package",
-        prices: { entry: 200, professional: 300, senior: 400, executive: 500 },
-        priceNote: "Saves £50 vs buying separately",
+        prices: { entry: 400, professional: 600, senior: 800, executive: 1000 },
+        priceNote: "Saves $100 vs buying separately",
         tagline: "CV, cover letter and LinkedIn, all telling the same strong story.",
         bestFor: "Career moves, relocations and senior or executive applications.",
         cardPoints: ["CV + cover letter", "Full LinkedIn optimisation", "Interview follow-up email", "11 months of revisions"],
@@ -206,7 +206,7 @@ const en: Content = {
       {
         id: "biography",
         name: "Professional Biography",
-        prices: { entry: 200, professional: 200, senior: 200, executive: 250 },
+        prices: { entry: 400, professional: 400, senior: 400, executive: 500 },
         levels: ["senior", "executive"],
         priceNote: "Short, medium and long versions",
         tagline: "A polished bio for your website, speaking, board or press needs.",
@@ -223,7 +223,7 @@ const en: Content = {
       {
         id: "portfolio",
         name: "Portfolio Website",
-        prices: { entry: 350, professional: 350, senior: 350, executive: 350 },
+        prices: { entry: 700, professional: 700, senior: 700, executive: 700 },
         flat: true,
         priceNote: "One price at every level",
         tagline: "A personal portfolio website that shows your work, not just lists it.",
@@ -239,7 +239,7 @@ const en: Content = {
       {
         id: "all-in-one",
         name: "All-in-One Career Bundle",
-        prices: { entry: 500, professional: 500, senior: 500, executive: 500 },
+        prices: { entry: 1000, professional: 1000, senior: 1000, executive: 1000 },
         flat: true,
         priceNote: "Limited offer · one price at every level",
         tagline: "Every service on this page in one package: CV, cover letter, LinkedIn, biography and portfolio website.",
@@ -414,7 +414,7 @@ const en: Content = {
     items: [
       {
         q: "How much does a CV writing package cost?",
-        a: "Prices are fixed and depend on your career level (Entry, Professional, Senior or Executive). CV & Cover Letter: £150 / £200 / £250 / £300. LinkedIn Profile: £100 / £150 / £200 / £250. Complete Package (CV, cover letter and LinkedIn): £200 / £300 / £400 / £500. Professional Biography: £200 (Senior) or £250 (Executive). Portfolio Website: £350. All-in-One Career Bundle (limited offer): £500 at every level, including the CV, cover letter, LinkedIn, biography and portfolio website.",
+        a: "Prices are fixed and depend on your career level (Entry, Professional, Senior or Executive). CV & Cover Letter: $300 / $400 / $500 / $600. LinkedIn Profile: $200 / $300 / $400 / $500. Complete Package (CV, cover letter and LinkedIn): $400 / $600 / $800 / $1,000. Professional Biography: $400 (Senior) or $500 (Executive). Portfolio Website: $700. All-in-One Career Bundle (limited offer): $1,000 at every level, including the CV, cover letter, LinkedIn, biography and portfolio website.",
       },
       {
         q: "Which career level should I choose?",
@@ -454,11 +454,11 @@ const en: Content = {
       },
       {
         q: "How do I pay, and in what currency?",
-        a: "Prices are listed in GBP. Tell us your preferred currency (SAR, AED, USD and so on) in the form and we will confirm the equivalent and payment options when we confirm your order. Nothing is charged until you agree.",
+        a: "Prices are listed in US dollars (USD), and Saudi riyal (SAR) is available at 3.75 SAR per USD. Tell us your preferred currency (SAR, AED, USD and so on) in the form and we will confirm the equivalent and payment options when we confirm your order. Nothing is charged until you agree.",
       },
       {
         q: "Do you build portfolio websites?",
-        a: "Yes. We design, write and build a personal portfolio website that sits alongside your CV and LinkedIn profile for a fixed £350, or included in the £500 All-in-One Career Bundle (limited offer). Choose your package in the form and we will confirm your order within 24 hours.",
+        a: "Yes. We design, write and build a personal portfolio website that sits alongside your CV and LinkedIn profile for a fixed $700 or included in the $1,000 All-in-One Career Bundle (limited offer). Choose your package in the form and we will confirm your order within 24 hours.",
       },
       {
         q: "Can I see samples?",
@@ -484,7 +484,7 @@ const en: Content = {
     rolePlaceholder: "e.g. Project Manager, Oil & Gas",
     currency: "Preferred currency",
     yourPrice: "Your fixed price",
-    fixedPriceNote: "Billed in GBP. Your preferred currency is confirmed by email.",
+    fixedPriceNote: "Billed in USD (SAR available at 3.75 per USD). Your preferred currency is confirmed by email.",
     levelAdjusted: "Biographies start at Senior level, so Senior pricing applies.",
     optional: "(optional)",
     noPreference: "No preference",
@@ -539,7 +539,7 @@ const ar: Content = {
   stats: [
     { label: "خطاب التقديم", value: "مجاني" },
     { label: "تعديلات مجانية", value: "11 شهراً" },
-    { label: "الباقات ابتداءً من", value: "£100" },
+    { label: "الباقات ابتداءً من", value: "$200" },
     { label: "دعم مباشر", value: "24/7" },
   ],
   packages: {
@@ -572,7 +572,7 @@ const ar: Content = {
       {
         id: "cv-cover-letter",
         name: "السيرة الذاتية وخطاب التقديم",
-        prices: { entry: 150, professional: 200, senior: 250, executive: 300 },
+        prices: { entry: 300, professional: 400, senior: 500, executive: 600 },
         priceNote: "خطاب التقديم مجاني",
         tagline: "سيرة ذاتية احترافية متوافقة مع ATS مع خطاب تقديم مخصص.",
         bestFor: "المهنيون المتقدمون لوظيفة محددة أو الراغبون في تغيير جهة العمل.",
@@ -588,7 +588,7 @@ const ar: Content = {
       {
         id: "linkedin",
         name: "ملف LinkedIn",
-        prices: { entry: 100, professional: 150, senior: 200, executive: 250 },
+        prices: { entry: 200, professional: 300, senior: 400, executive: 500 },
         priceNote: "سعر ثابت دون مفاجآت",
         tagline: "ملف غني بالكلمات المفتاحية يصل إليه مسؤولو التوظيف في الخليج.",
         bestFor: "كل من يستهدفه الباحثون عن الكفاءات، أو يرغب في ذلك.",
@@ -604,8 +604,8 @@ const ar: Content = {
       {
         id: "complete",
         name: "الباقة الشاملة",
-        prices: { entry: 200, professional: 300, senior: 400, executive: 500 },
-        priceNote: "توفير £50 مقارنة بشراء كل خدمة منفصلة",
+        prices: { entry: 400, professional: 600, senior: 800, executive: 1000 },
+        priceNote: "توفير $100 مقارنة بشراء كل خدمة منفصلة",
         tagline: "سيرة ذاتية وخطاب تقديم وLinkedIn، جميعها تروي قصة نجاحك بصوت واحد.",
         bestFor: "التنقل الوظيفي، والانتقال إلى بلد جديد، والوظائف الإدارية العليا.",
         cardPoints: ["سيرة ذاتية + خطاب تقديم", "تحسين كامل لـLinkedIn", "رسالة متابعة بعد المقابلة", "11 شهراً من التعديلات"],
@@ -622,7 +622,7 @@ const ar: Content = {
       {
         id: "biography",
         name: "النبذة التعريفية المهنية",
-        prices: { entry: 200, professional: 200, senior: 200, executive: 250 },
+        prices: { entry: 400, professional: 400, senior: 400, executive: 500 },
         levels: ["senior", "executive"],
         priceNote: "نسخ قصيرة ومتوسطة ومطوّلة",
         tagline: "نبذة مصقولة لموقعك الإلكتروني أو مؤتمراتك أو مجالس الإدارة أو الإعلام.",
@@ -639,7 +639,7 @@ const ar: Content = {
       {
         id: "portfolio",
         name: "موقع بورتفوليو شخصي",
-        prices: { entry: 350, professional: 350, senior: 350, executive: 350 },
+        prices: { entry: 700, professional: 700, senior: 700, executive: 700 },
         flat: true,
         priceNote: "سعر واحد لكل المستويات",
         tagline: "موقع شخصي يعرض أعمالك بدل أن يكتفي بسردها.",
@@ -655,7 +655,7 @@ const ar: Content = {
       {
         id: "all-in-one",
         name: "باقة المسيرة المهنية المتكاملة",
-        prices: { entry: 500, professional: 500, senior: 500, executive: 500 },
+        prices: { entry: 1000, professional: 1000, senior: 1000, executive: 1000 },
         flat: true,
         priceNote: "عرض لفترة محدودة · سعر واحد لكل المستويات",
         tagline: "كل خدمات هذه الصفحة في باقة واحدة: سيرة ذاتية وخطاب تقديم وLinkedIn ونبذة تعريفية وموقع بورتفوليو.",
@@ -830,7 +830,7 @@ const ar: Content = {
     items: [
       {
         q: "كم تكلفة باقة كتابة السيرة الذاتية؟",
-        a: "الأسعار ثابتة وتعتمد على مستواك المهني (مبتدئ، محترف، كبير، تنفيذي). السيرة الذاتية وخطاب التقديم: £150 / £200 / £250 / £300. ملف LinkedIn: £100 / £150 / £200 / £250. الباقة الشاملة (سيرة ذاتية وخطاب تقديم وLinkedIn): £200 / £300 / £400 / £500. النبذة التعريفية المهنية: £200 (كبير) أو £250 (تنفيذي). موقع البورتفوليو: £350. باقة المسيرة المهنية المتكاملة (عرض لفترة محدودة): £500 لكل المستويات، وتشمل السيرة الذاتية وخطاب التقديم وLinkedIn والنبذة التعريفية وموقع البورتفوليو.",
+        a: "الأسعار ثابتة وتعتمد على مستواك المهني (مبتدئ، محترف، كبير، تنفيذي). السيرة الذاتية وخطاب التقديم: $300 / $400 / $500 / $600. ملف LinkedIn: $200 / $300 / $400 / $500. الباقة الشاملة (سيرة ذاتية وخطاب تقديم وLinkedIn): $400 / $600 / $800 / $1,000. النبذة التعريفية المهنية: $400 (كبير) أو $500 (تنفيذي). موقع البورتفوليو: $700. باقة المسيرة المهنية المتكاملة (عرض لفترة محدودة): $1,000 لكل المستويات، وتشمل السيرة الذاتية وخطاب التقديم وLinkedIn والنبذة التعريفية وموقع البورتفوليو.",
       },
       {
         q: "أي مستوى مهني أختار؟",
@@ -874,7 +874,7 @@ const ar: Content = {
       },
       {
         q: "هل تصممون مواقع بورتفوليو؟",
-        a: "نعم. نصمم ونكتب ونبني موقع بورتفوليو شخصياً يكمل سيرتك الذاتية وملف LinkedIn بسعر ثابت قدره £350، أو ضمن باقة المسيرة المهنية المتكاملة (عرض لفترة محدودة) بسعر £500. اختر باقتك في النموذج وسنؤكد طلبك خلال 24 ساعة.",
+        a: "نعم. نصمم ونكتب ونبني موقع بورتفوليو شخصياً يكمل سيرتك الذاتية وملف LinkedIn بسعر ثابت قدره $700، أو ضمن باقة المسيرة المهنية المتكاملة (عرض لفترة محدودة) بسعر $1,000. اختر باقتك في النموذج وسنؤكد طلبك خلال 24 ساعة.",
       },
       {
         q: "هل يمكنني الاطلاع على نماذج؟",
@@ -967,8 +967,8 @@ export function priceFor(p: CvPackage, level: LevelId): number {
   return p.prices[effectiveLevel(p, level)];
 }
 
-export function gbp(n: number): string {
-  return `£${n.toLocaleString("en-GB")}`;
+export function usd(n: number): string {
+  return `$${n.toLocaleString("en-US")}`;
 }
 
 /** Lowest and highest fixed price for a package. */
@@ -977,12 +977,12 @@ export function priceRange(p: CvPackage): { low: number; high: number } {
   return { low: Math.min(...all), high: Math.max(...all) };
 }
 
-/** "Entry £150 · Professional £200 · Senior £250 · Executive £300" (English). */
+/** "Entry $300 · Professional $400 · Senior $500 · Executive $600" (English). */
 export function priceLine(p: CvPackage): string {
-  if (p.flat) return gbp(p.prices.entry);
+  if (p.flat) return usd(p.prices.entry);
   const names = Object.fromEntries(en.packages.levels.map((l) => [l.id, l.label.split(" / ")[0]]));
   return packageLevels(p)
-    .map((l) => `${names[l]} ${gbp(p.prices[l])}`)
+    .map((l) => `${names[l]} ${usd(p.prices[l])}`)
     .join(" · ");
 }
 

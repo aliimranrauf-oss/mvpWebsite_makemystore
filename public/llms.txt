@@ -3,7 +3,7 @@
 > MakeMyStore builds custom AI chatbots, SaaS MVPs and POS systems for small businesses, and rescues stuck AI-generated projects. Fixed-price quotes, delivered remotely.
 
 ## Services
-- [AI Chatbot Development](https://www.makemystore.online/ai-chatbot): Custom chatbots trained on your business, for your website and WhatsApp. From $150.
+- [AI Chatbot Development](https://www.makemystore.online/ai-chatbot): Custom chatbots trained on your business, for your website and WhatsApp. Fixed price $2,500 (a simpler FAQ bot from $240). Prices in USD, Saudi riyal (SAR) available at 3.75 SAR per USD.
 - [AI Chatbots for UK businesses](https://www.makemystore.online/ai-chatbot/uk)
 - [AI Chatbots for US businesses](https://www.makemystore.online/ai-chatbot/usa)
 - [AI Chatbots for Australian businesses](https://www.makemystore.online/ai-chatbot/australia)

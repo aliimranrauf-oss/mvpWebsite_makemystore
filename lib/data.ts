@@ -8,8 +8,8 @@ export type Tier = {
   features: string[];
   highlight?: boolean;
   slug?: string; // used to pre-fill the contact form when the card is clicked
-  setupFrom?: number; // lowest one-time price in GBP (for the first-year cost line)
-  monthlyFrom?: number; // lowest care-plan price per month in GBP (omit if no care plan)
+  setupFrom?: number; // lowest one-time price in USD (for the first-year cost line)
+  monthlyFrom?: number; // lowest care-plan price per month in USD (omit if no care plan)
 };
 
 export const services = [
@@ -22,7 +22,7 @@ export const services = [
       "Photos, hours, services and WhatsApp link",
       "Review-collection link and QR setup",
     ],
-    price: "£150",
+    price: "$300",
     accent: "mint" as const,
   },
   {
@@ -34,7 +34,7 @@ export const services = [
       "Mobile-first, WhatsApp order button",
       "You own the code and the domain",
     ],
-    price: "£250",
+    price: "$500",
     accent: "cyan" as const,
   },
   {
@@ -46,7 +46,7 @@ export const services = [
       "WhatsApp, Telegram, or website widget",
       "Leads sent straight to you",
     ],
-    price: "£120",
+    price: "$2,500",
     accent: "mint" as const,
   },
   {
@@ -58,7 +58,7 @@ export const services = [
       "Chatbot answers kept current",
       "Simple monthly report",
     ],
-    price: "£25 / month",
+    price: "$50 / month",
     accent: "cyan" as const,
   },
 ];
@@ -67,19 +67,19 @@ export const setupTiers: Tier[] = [
   {
     name: "Starter",
     slug: "setup-starter",
-    price: "£250",
+    price: "$500",
     desc: "Get found on Google with a simple one-page website.",
     features: [
       "Google Business Profile setup",
       "1-page website with WhatsApp button",
       "Contact form and Google Maps link",
     ],
-    setupFrom: 250,
+    setupFrom: 500,
   },
   {
     name: "Growth",
     slug: "setup-growth",
-    price: "£400",
+    price: "$800",
     desc: "A full website or simple online store for your business.",
     features: [
       "Google Business Profile setup",
@@ -87,13 +87,13 @@ export const setupTiers: Tier[] = [
       "WhatsApp ordering and basic SEO",
     ],
     highlight: true,
-    setupFrom: 400,
-    monthlyFrom: 25,
+    setupFrom: 800,
+    monthlyFrom: 50,
   },
   {
     name: "Complete",
     slug: "setup-complete",
-    price: "£700",
+    price: "$2,940",
     desc: "Be found, sell online, and answer customers automatically.",
     features: [
       "Google Business Profile setup",
@@ -101,23 +101,23 @@ export const setupTiers: Tier[] = [
       "AI chatbot on website and WhatsApp",
       "Review-collection setup",
     ],
-    setupFrom: 700,
-    monthlyFrom: 25,
+    setupFrom: 2940,
+    monthlyFrom: 50,
   },
   {
     name: "Shop Complete + POS",
     slug: "setup-shop-pos",
-    price: "£950",
+    price: "$3,440",
     desc: "For shops: everything in Complete, plus a POS & shop management system for billing and stock.",
     features: [
       "Everything in Complete",
       "POS: billing, inventory and customer ledger",
       "Invoices by print, PDF or WhatsApp",
       "Sales and stock reports",
-      "Saves £70 vs buying each part separately",
+      "Saves $140 vs buying each part separately",
     ],
-    setupFrom: 950,
-    monthlyFrom: 25,
+    setupFrom: 3440,
+    monthlyFrom: 50,
   },
 ];
 
@@ -144,7 +144,7 @@ export const chatbotTiers: Tier[] = [
   {
     name: "Basic FAQ Bot",
     slug: "basic-faq-bot",
-    price: "£120",
+    price: "$240",
     desc: "Instant answers to the questions customers ask every day: hours, prices, location, policies.",
     features: [
       "Answers from a Q&A list you approve",
@@ -156,9 +156,9 @@ export const chatbotTiers: Tier[] = [
   {
     name: "AI Bot",
     slug: "ai-bot",
-    setupFrom: 480,
-    monthlyFrom: 25,
-    price: "£480",
+    setupFrom: 2500,
+    monthlyFrom: 50,
+    price: "$2,500",
     desc: "Understands any question and replies in your customer's language, using your real business information.",
     features: [
       "Everything in Basic",
@@ -172,9 +172,9 @@ export const chatbotTiers: Tier[] = [
   {
     name: "AI Bot + Dashboard",
     slug: "ai-bot-dashboard",
-    setupFrom: 950,
-    monthlyFrom: 40,
-    price: "£950",
+    setupFrom: 3440,
+    monthlyFrom: 80,
+    price: "$3,440",
     desc: "Run your bot yourself. Change stock, prices and hours in a private dashboard, and the bot updates instantly.",
     features: [
       "Everything in AI Bot",
@@ -194,35 +194,35 @@ export function firstYearFrom(t: Tier): number | null {
 }
 
 export const chatbotAddons = [
-  { name: "WhatsApp connection", price: "+£95" },
-  { name: "Telegram connection", price: "+£80" },
-  { name: "Live menu page for your website (always matches your dashboard)", price: "+£120" },
-  { name: "Your own address, e.g. bot.yourbusiness.com", price: "+£40" },
+  { name: "WhatsApp connection", price: "+$190" },
+  { name: "Telegram connection", price: "+$160" },
+  { name: "Live menu page for your website (always matches your dashboard)", price: "+$240" },
+  { name: "Your own address, e.g. bot.yourbusiness.com", price: "+$80" },
 ];
 
 export const chatbotCarePlan = {
   name: "Care plan",
-  price: "£25 / month (AI Bot) · £40 / month (Dashboard)",
+  price: "$50 / month (AI Bot) · $80 / month (Dashboard)",
   desc: "We host and monitor your bot, update your information and fix problems. Includes the AI usage for up to 3,000 customer replies a month.",
 };
 
 export const mvpTiers: Tier[] = [
   {
     name: "Starter",
-    price: "£200",
+    price: "$400",
     desc: "A focused, single-purpose MVP to validate an idea fast.",
     features: ["Core feature set", "Next.js + Supabase", "48–72 hour delivery"],
   },
   {
     name: "Growth",
-    price: "£520",
+    price: "$1,040",
     desc: "A more complete product with auth, database, and a few key flows.",
     features: ["Everything in Starter", "User accounts + database", "Basic admin view"],
     highlight: true,
   },
   {
     name: "Pro",
-    price: "£1,250",
+    price: "$2,500",
     desc: "A fuller build for products ready to bring on real users.",
     features: ["Everything in Growth", "Optional AI chatbot built in", "Priority delivery"],
   },
@@ -231,20 +231,20 @@ export const mvpTiers: Tier[] = [
 export const rescueTiers: Tier[] = [
   {
     name: "Quick Fix",
-    price: "£120–£240",
+    price: "$240–$480",
     desc: "Small bugs or a missing feature on an otherwise working project.",
     features: ["Bug fixes", "Minor feature additions", "Delivered on your GitHub"],
   },
   {
     name: "Standard Rescue",
-    price: "£320–£640",
+    price: "$640–$1,280",
     desc: "Broken features, hosting issues, or a project that needs real cleanup.",
     features: ["Feature repair", "Proper GitHub + Vercel setup", "Code cleanup"],
     highlight: true,
   },
   {
     name: "Full Rebuild",
-    price: "From £800",
+    price: "From $1,600",
     desc: "The project needs to be largely rebuilt. Priced after a quick review.",
     features: ["Free scope review first", "Rebuilt on Next.js", "Fixed quote before we start"],
   },
@@ -253,7 +253,7 @@ export const rescueTiers: Tier[] = [
 export const posTiers: Tier[] = [
   {
     name: "Starter POS",
-    price: "£320",
+    price: "$640",
     desc: "Core billing and stock for a single shop.",
     features: [
       "Inventory with stock history",
@@ -264,7 +264,7 @@ export const posTiers: Tier[] = [
   },
   {
     name: "Business POS + AI",
-    price: "£720",
+    price: "$1,440",
     desc: "Everything in Starter, plus suppliers, payments, and the AI assistant.",
     features: [
       "Everything in Starter POS",
@@ -390,11 +390,11 @@ export const chatbotFaqs = [
   },
   {
     q: "What does it cost to run the AI?",
-    a: "The AI is billed by usage, and for a small business it is usually only a few pounds a month. The care plan includes up to 3,000 AI replies a month. Busier bots pay a small extra amount for each additional 5,000 replies (about £8), or you can connect your own AI account and pay the provider directly.",
+    a: "The AI is billed by usage, and for a small business it is usually only a few dollars a month. The care plan includes up to 3,000 AI replies a month. Busier bots pay a small extra amount for each additional 5,000 replies (about $10), or you can connect your own AI account and pay the provider directly.",
   },
   {
     q: "Can the chatbot connect to WhatsApp or Telegram?",
-    a: "Yes. Every bot comes with a website chat widget. WhatsApp and Telegram connections are available as add-ons (+£95 and +£80).",
+    a: "Yes. Every bot comes with a website chat widget. WhatsApp and Telegram connections are available as add-ons (+$190 and +$160).",
   },
   {
     q: "How long does it take?",
@@ -410,7 +410,7 @@ export const chatbotFaqs = [
   },
   {
     q: "What will it cost me in the first year?",
-    a: "Setup is a one-time price, and the optional care plan is monthly. For example, an AI Bot at £480 with the £25/month care plan is £780 in the first year, and an AI Bot + Dashboard at £950 with the £40/month care plan is £1,430. Your quote confirms the exact numbers before we start.",
+    a: "Setup is a one-time price, and the optional care plan is monthly. For example, an AI Bot at $2,500 with the $50/month care plan is $1,560 in the first year, and an AI Bot + Dashboard at $3,440 with the $80/month care plan is $2,860. Your quote confirms the exact numbers before we start.",
   },
   {
     q: "Is my customers' data safe, and who owns it?",
@@ -418,7 +418,7 @@ export const chatbotFaqs = [
   },
   {
     q: "Are there extra fees for WhatsApp?",
-    a: "Our connection fee (+£95) is a one-time setup price. WhatsApp itself is run by Meta, which has its own price list. Replies to customers who message you first are normally free, while messages your business starts (such as reminders or promotions) can be charged by Meta, billed directly to your WhatsApp Business account. We explain the current rates for your country before you decide.",
+    a: "Our connection fee (+$190) is a one-time setup price. WhatsApp itself is run by Meta, which has its own price list. Replies to customers who message you first are normally free, while messages your business starts (such as reminders or promotions) can be charged by Meta, billed directly to your WhatsApp Business account. We explain the current rates for your country before you decide.",
   },
 ];
 

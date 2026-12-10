@@ -56,7 +56,7 @@ export default function ChatbotCountryPage({ params }: Props) {
       serviceType: "AI chatbot development",
       description: c.metaDescription,
       path,
-      lowPriceGbp: 120,
+      lowPriceUsd: 240,
       offerCount: chatbotTiers.length,
       areaServed: [c.schemaCountry],
       availableLanguage: c.availableLanguage,
@@ -180,7 +180,7 @@ export default function ChatbotCountryPage({ params }: Props) {
                       )}
                     </div>
                     <p className="mt-3 font-display text-3xl font-semibold">{t.price}</p>
-                    {c.currencyName !== "GBP" && <p className={`mt-1 text-xs ${th.sub}`}>{local}</p>}
+                    {c.currencyName !== "USD" && <p className={`mt-1 text-xs ${th.sub}`}>{local}</p>}
                     <p className={`mt-3 text-sm leading-relaxed ${th.sub}`}>{t.desc}</p>
                     <ul className="mt-5 flex-1 space-y-2.5 border-t border-current/10 pt-5">
                       {t.features.map((f) => (

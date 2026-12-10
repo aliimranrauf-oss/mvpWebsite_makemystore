@@ -68,12 +68,12 @@ export const siteFacts: SiteFact[] = [
       "fiverr", "bank transfer", "credit card", "deposit", "pay by invoice", "direct invoice", "send me an invoice", "upfront", "advance payment", "installment",
       "instalment", "payment terms", "when do i pay",
     ],
-    a: "We mainly take payment through Payoneer, either by direct invoice or a payment link, and a secure Fiverr payment is available if you'd rather pay that way. Nothing is charged when you send a form. For projects our Terms say a deposit may be required to begin, with the balance due on delivery unless agreed otherwise. All prices are in GBP, and you can tell us your preferred currency so we confirm the equivalent first.",
+    a: "We mainly take payment through Payoneer, either by direct invoice or a payment link, and a secure Fiverr payment is available if you'd rather pay that way. Nothing is charged when you send a form. For projects our Terms say a deposit may be required to begin, with the balance due on delivery unless agreed otherwise. All prices are in USD (SAR is also available at 3.75 SAR per USD), and you can tell us your preferred currency so we confirm the equivalent first.",
   },
   {
     q: "What currency are your prices in?",
-    keywords: ["what currency", "which currency", "currency", "pay in dollars", "pay in usd", "pay in pounds", "pay in sar", "pay in aed", "in dollars", "in riyal", "in dirham"],
-    a: "All prices are in pounds sterling (GBP). If you'd rather pay in another currency such as USD, AED or SAR, tell us when you order and we confirm the equivalent before you pay. The local-currency figures on our country pages are rough guides only.",
+    keywords: ["what currency", "which currency", "currency", "pay in dollars", "pay in usd", "pay in pounds", "pay in sar", "saudi riyal", "riyal", "sar price", "in sar", "pounds", "pay in aed", "in dollars", "in riyal", "in dirham"],
+    a: "Prices are in US dollars (USD). Saudi riyal (SAR) is also available at the fixed rate of 3.75 SAR per USD, for example $2,500 is SAR 9,375. If you'd rather pay in another currency, tell us when you order and we confirm the equivalent before you pay.",
   },
   {
     q: "Do you offer discounts?",
@@ -108,7 +108,7 @@ export const siteFacts: SiteFact[] = [
   {
     q: "Which countries do you work with?",
     keywords: ["which countries", "what countries", "work with clients", "clients in", "work internationally", "international clients", "worldwide", "do you work in", "do you serve", "outside the uk", "overseas"],
-    a: "We serve clients in the US, UK, Europe, Australia and the UAE. Prices are in GBP. We have chatbot pages for the UK (/ai-chatbot/uk), USA (/ai-chatbot/usa), Australia (/ai-chatbot/australia) and UAE (/ai-chatbot/uae).",
+    a: "We serve clients in the US, UK, Europe, Australia and the UAE. Prices are in USD (SAR available). We have chatbot pages for the UK (/ai-chatbot/uk), USA (/ai-chatbot/usa), Australia (/ai-chatbot/australia) and UAE (/ai-chatbot/uae).",
   },
   {
     q: "What support do I get after delivery, and who hosts it?",

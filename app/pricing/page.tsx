@@ -18,7 +18,7 @@ import { buildMetadata, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Pricing: Google Business Profile, Websites, AI Chatbots & POS — MakeMyStore",
   description:
-    "Clear GBP pricing for Google Business Profile setup, business websites and online stores, AI chatbots, POS & shop management systems and monthly care plans. A fixed quote before work starts.",
+    "Clear USD pricing (SAR available) for Google Business Profile setup, business websites and online stores, AI chatbots, POS & shop management systems and monthly care plans. A fixed quote before work starts.",
   path: "/pricing",
   keywords: [
     "Google Business Profile setup price",
@@ -67,7 +67,7 @@ export default function PricingPage() {
         <PageHeader
           eyebrow="Pricing"
           title="Clear prices for your business"
-          description="All prices are in pounds sterling. Pick a package, or add services one by one. Every price is fixed for what is listed, with a written quote before any work starts."
+          description="All prices are in US dollars, with a Saudi riyal (SAR) option in the menu. Pick a package, or add services one by one. Every price is fixed for what is listed, with a written quote before any work starts."
         >
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a

@@ -79,7 +79,7 @@ function buildRows(): Row[] {
   rows.push({
     id: "pos",
     title: "POS & Shop Management System (add-on)",
-    price: "£320",
+    price: "$640",
     basis: "Fixed quote after a short scope review",
     desc: "Optional inventory, billing and customer system for shops.",
     page: "/pos-system",
@@ -96,7 +96,7 @@ export default function Pricing() {
         <div className="max-w-xl">
           <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">Pricing</h2>
           <p className="mt-4 text-muted">
-            All prices are in pounds sterling. Every project gets a fixed quote
+            All prices are in US dollars, with a Saudi riyal (SAR) option in the menu. Every project gets a fixed quote
             before any work starts.
           </p>
         </div>

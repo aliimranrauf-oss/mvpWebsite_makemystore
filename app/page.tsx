@@ -18,7 +18,7 @@ import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/constants";
 
 const HOME_TITLE = "MakeMyStore: Google Business Profile, Website & AI Chatbot Setup";
 const HOME_DESC =
-  "We set up your Google Business Profile, build your website or online store, and add an AI chatbot for your website and WhatsApp. Fixed packages in GBP, you own everything.";
+  "We set up your Google Business Profile, build your website or online store, and add an AI chatbot for your website and WhatsApp. Fixed packages in USD (SAR available), you own everything.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },

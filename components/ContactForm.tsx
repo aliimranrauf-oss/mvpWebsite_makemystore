@@ -10,10 +10,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const budgetOptions = [
   "Not sure yet",
-  "Under £200",
-  "£200–£600",
-  "£600–£1,600",
-  "£1,600+",
+  "Under $400",
+  "$400–$1,200",
+  "$1,200–$3,200",
+  "$3,200+",
 ];
 
 export default function ContactForm({
@@ -220,7 +220,7 @@ export default function ContactForm({
         <label className="flex items-start gap-3 rounded-lg border border-mint/30 bg-mint/5 px-4 py-3 text-sm text-ink">
           <input type="checkbox" name="care_plan" className="mt-0.5 h-4 w-4 accent-[#10B981]" />
           <span>
-            I would also like the monthly care plan (hosting, monitoring and updates, £25/month).
+            I would also like the monthly care plan (hosting, monitoring and updates, $50/month).
           </span>
         </label>
       )}
