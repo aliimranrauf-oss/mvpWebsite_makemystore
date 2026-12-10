@@ -1,5 +1,7 @@
-import { MessageSquare, Rocket, Wrench, Store, MapPin, Globe, HeartHandshake, ArrowRight, Check } from "lucide-react";
+import { MessageSquare, Rocket, Wrench, Store, MapPin, Globe, HeartHandshake, Check } from "lucide-react";
 import { themeAt } from "@/lib/card-theme";
+import OrderButton from "@/components/OrderButton";
+import { serviceOrderHref } from "@/lib/order";
 import { services as serviceData } from "@/lib/data";
 
 const icons = {
@@ -66,12 +68,12 @@ export default function ServiceCards() {
                   <span className="font-display text-lg font-semibold">{s.price}</span>
                   <a
                     href={`/${s.slug === "website-store" || s.slug === "care-plan" ? "business-setup" : s.slug}`}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-transform hover:scale-[1.02] ${th.btn}`}
+                    className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold underline underline-offset-4"
                   >
                     Details
-                    <ArrowRight size={14} />
                   </a>
                 </div>
+                <OrderButton href={serviceOrderHref(s.slug)} plan={s.title} className={th.btn} />
                 </div>
               </div>
             );
