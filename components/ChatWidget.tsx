@@ -190,7 +190,7 @@ export default function ChatWidget({
       <button
         type="button"
         onClick={() => setIsOpen((v) => !v)}
-        aria-label={isOpen ? "Close chat" : "Open chat"}
+        aria-label={isOpen ? "Close chat" : "Open live chat"}
         className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-mint text-white shadow-lg transition-transform hover:scale-[1.03] sm:bottom-6 sm:right-6"
       >
         {isOpen ? (
@@ -220,6 +220,11 @@ export default function ChatWidget({
               />
             </span>
           </>
+        )}
+        {!isOpen && (
+          <span className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-white px-2.5 py-1 text-[11px] font-bold leading-none text-ink shadow-md">
+            LIVE CHAT
+          </span>
         )}
         {!isOpen && (
           <span
