@@ -342,7 +342,7 @@ export default function AiChatbotPage() {
                   <div className={`-mx-6 -mt-6 mb-1 flex items-center justify-between gap-3 rounded-t-[calc(1.25rem-1px)] px-6 py-4 ${th.head}`}>
                     <p className="font-display text-lg font-semibold leading-snug">{t.name}</p>
                     {t.highlight && (
-                      <span className="shrink-0 rounded-full bg-[#6FD08A] px-2.5 py-1 text-[11px] font-semibold text-ink">
+                      <span className="shrink-0 rounded-full bg-white/25 px-2.5 py-1 text-[11px] font-semibold text-white">
                         Most popular
                       </span>
                     )}

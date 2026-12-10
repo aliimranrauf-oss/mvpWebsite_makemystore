@@ -1,3 +1,4 @@
+import { tierThemes } from "@/lib/card-theme";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, MessageCircleQuestion, Plus } from "lucide-react";
@@ -97,13 +98,13 @@ export default function VerticalPage({ params }: Props) {
             <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">Fixed prices</h2>
             <p className="mt-3 max-w-xl text-muted">{chatbotCarePlan.desc}</p>
             <div className="mt-8 grid gap-5 lg:grid-cols-3">
-              {chatbotTiers.map((t) => (
+              {chatbotTiers.map((t, i) => (
                 <a
                   key={t.name}
                   href={`/contact?service=ai-chatbot&package=${t.slug}`}
                   className="flex flex-col overflow-hidden rounded-xl2 card-glow-border p-6 transition-colors hover:!border-mint/60"
                 >
-                  <div className="-mx-6 -mt-6 mb-1 bg-gradient-to-br from-[#10241E] to-[#26493E] px-6 py-4 text-white">
+                  <div className={`-mx-6 -mt-6 mb-1 px-6 py-4 ${tierThemes(chatbotTiers)[i].head}`}>
                     <p className="font-display text-lg font-semibold leading-snug">{t.name}</p>
                   </div>
                   <p className="mt-4 font-display text-3xl font-semibold text-ink">{t.price}</p>
