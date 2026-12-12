@@ -45,6 +45,7 @@ Gmail -> Settings -> Accounts -> "Send mail as" must contain info@makemystore.on
 (and be verified), otherwise Gmail sends from your main address.
 
 ## Security notes
+- The admin inbox is limited to info@makemystore.online (GMAIL_ADDRESS). Mail for your other websites in the same Gmail is never listed or opened here (filtered on the server).
 - Anyone with ADMIN_PASSWORD can read your mail. Use a long unique password.
 - Incoming mail is shown as plain text only (never rendered as HTML).
 - Attachments are listed but not downloadable here: use the "open in Gmail" link.

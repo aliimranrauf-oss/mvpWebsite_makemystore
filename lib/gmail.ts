@@ -13,6 +13,27 @@ import { CONTACT_EMAIL, SITE_NAME } from "@/lib/constants";
 
 const API = "https://gmail.googleapis.com/gmail/v1/users/me";
 
+// ONLY mail to/from this address is ever shown in the admin. The Gmail account may receive
+// mail for other websites too; those are filtered out here, on the server.
+export const MAIL_ADDRESS = (process.env.GMAIL_ADDRESS || CONTACT_EMAIL).trim().toLowerCase();
+
+function scopeQuery(folder: "inbox" | "sent" | "all"): string {
+  const a = MAIL_ADDRESS;
+  const incoming = `(to:${a} OR cc:${a} OR deliveredto:${a})`;
+  if (folder === "inbox") return `in:inbox ${incoming}`;
+  if (folder === "sent") return `in:sent from:${a}`;
+  return `(${incoming} OR from:${a})`;
+}
+
+/** True only if the message was sent from, or addressed to, MAIL_ADDRESS. */
+function belongsToAddress(headers: { name: string; value: string }[] | undefined): boolean {
+  const blob = ["From", "To", "Cc", "Delivered-To", "X-Original-To"]
+    .map((n) => headers?.find((h) => h.name.toLowerCase() === n.toLowerCase())?.value || "")
+    .join(" ")
+    .toLowerCase();
+  return blob.includes(MAIL_ADDRESS);
+}
+
 export function gmailConfigured(): boolean {
   return !!(
     process.env.GOOGLE_CLIENT_ID &&
@@ -135,9 +156,10 @@ export async function listMail(opts: {
   pageToken?: string;
   max?: number;
 }): Promise<{ items: MailSummary[]; nextPageToken?: string }> {
-  const q = [opts.folder === "all" ? "" : `in:${opts.folder}`, opts.q || ""].join(" ").trim();
-  const params = new URLSearchParams({ maxResults: String(opts.max || 20) });
-  if (q) params.set("q", q);
+  // Strip brackets so a search term can never break out of the scope filter.
+  const userQ = (opts.q || "").replace(/[(){}]/g, " ").trim();
+  const q = `${scopeQuery(opts.folder)}${userQ ? ` (${userQ})` : ""}`;
+  const params = new URLSearchParams({ maxResults: String(opts.max || 20), q });
   if (opts.pageToken) params.set("pageToken", opts.pageToken);
 
   const list = await gmail<{ messages?: { id: string }[]; nextPageToken?: string }>(`/messages?${params}`);
@@ -174,6 +196,7 @@ export type MailFull = MailSummary & {
 export async function getMail(id: string): Promise<MailFull> {
   const m = await gmail<any>(`/messages/${encodeURIComponent(id)}?format=full`);
   const h = m.payload?.headers;
+  if (!belongsToAddress(h)) throw new Error("This email does not belong to the admin mailbox.");
   const plain = findPart(m.payload, "text/plain");
   const html = plain ? null : findPart(m.payload, "text/html");
   return {
@@ -193,6 +216,7 @@ export async function getMail(id: string): Promise<MailFull> {
 }
 
 export async function markRead(id: string): Promise<void> {
+  await getMail(id); // throws if the message is not part of the admin mailbox
   await gmail(`/messages/${encodeURIComponent(id)}/modify`, {
     method: "POST",
     body: JSON.stringify({ removeLabelIds: ["UNREAD"] }),

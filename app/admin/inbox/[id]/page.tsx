@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/admin-auth";
-import { extractEmail, getMail, gmailConfigured, markRead, type MailFull } from "@/lib/gmail";
+import { MAIL_ADDRESS, extractEmail, getMail, gmailConfigured, markRead, type MailFull } from "@/lib/gmail";
 import { sendEmailAction } from "../actions";
 import AdminNav from "@/components/admin/AdminNav";
 
@@ -29,9 +29,9 @@ export default async function MailPage({
   }
 
   // If this is one of our own sent mails, reply to the recipient, not to ourselves.
-  const own = (process.env.GMAIL_FROM || "info@makemystore.online").toLowerCase();
+  const own = MAIL_ADDRESS;
   const fromAddr = mail ? extractEmail(mail.from) : "";
-  const replyTo = mail ? (fromAddr && own.includes(fromAddr.toLowerCase()) ? extractEmail(mail.to.split(",")[0]) : fromAddr) : "";
+  const replyTo = mail ? (fromAddr && fromAddr.toLowerCase() === own ? extractEmail(mail.to.split(",")[0]) : fromAddr) : "";
   const subject = mail ? (/^re:/i.test(mail.subject) ? mail.subject : `Re: ${mail.subject}`) : "";
 
   return (
