@@ -14,7 +14,7 @@ export default async function MailPage({
   searchParams,
 }: {
   params: { id: string };
-  searchParams: { err?: string };
+  searchParams: { err?: string; detail?: string };
 }) {
   if (!isAdmin()) redirect("/admin/login");
   if (!gmailConfigured()) redirect("/admin/inbox");
@@ -67,7 +67,7 @@ export default async function MailPage({
 
           <h2 className="mt-8 text-sm font-semibold text-ink">Reply</h2>
           {searchParams.err === "invalid" && <p className="mt-2 text-sm text-red-600">Fill in the recipient, subject and message.</p>}
-          {searchParams.err === "send" && <p className="mt-2 text-sm text-red-600">Sending failed. Check Vercel logs and your Google credentials.</p>}
+          {searchParams.err === "send" && <p className="mt-2 text-sm text-red-600">Sending failed: {searchParams.detail || "unknown error. Check Vercel logs."}</p>}
           <form action={sendEmailAction} className="mt-2 space-y-3">
             <input type="hidden" name="replyToId" value={mail.id} />
             <input type="hidden" name="threadId" value={mail.threadId} />

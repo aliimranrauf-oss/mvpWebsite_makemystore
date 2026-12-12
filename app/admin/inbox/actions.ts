@@ -21,13 +21,14 @@ export async function sendEmailAction(formData: FormData) {
     redirect(`${back}?err=invalid`);
   }
 
-  let failed = false;
+  let failed: string | null = null;
   try {
     await sendMail({ to, subject, text, threadId, inReplyTo, references });
   } catch (e) {
     console.error("Admin send email error:", e);
-    failed = true;
+    failed = e instanceof Error ? e.message : "Unknown error";
   }
-  if (failed) redirect(`${back}?err=send`);
+  // The message comes from Google (no secrets in it); only the logged-in admin ever sees it.
+  if (failed) redirect(`${back}?err=send&detail=${encodeURIComponent(failed.slice(0, 300))}`);
   redirect("/admin/inbox?folder=sent&sent=1");
 }

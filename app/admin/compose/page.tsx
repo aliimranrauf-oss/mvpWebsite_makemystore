@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export default function ComposePage({
   searchParams,
 }: {
-  searchParams: { to?: string; subject?: string; err?: string };
+  searchParams: { to?: string; subject?: string; err?: string; detail?: string };
 }) {
   if (!isAdmin()) redirect("/admin/login");
 
@@ -26,7 +26,7 @@ export default function ComposePage({
         </p>
       )}
       {searchParams.err === "invalid" && <p className="mt-3 text-sm text-red-600">Fill in a valid recipient, subject and message.</p>}
-      {searchParams.err === "send" && <p className="mt-3 text-sm text-red-600">Sending failed. Check Vercel logs and your Google credentials.</p>}
+      {searchParams.err === "send" && <p className="mt-3 text-sm text-red-600">Sending failed: {searchParams.detail || "unknown error. Check Vercel logs."}</p>}
 
       <form action={sendEmailAction} className="mt-4 space-y-3">
         <input name="to" type="email" required defaultValue={searchParams.to || ""} placeholder="To (customer@example.com)" className="w-full rounded-lg border border-border bg-surface px-4 py-2.5 text-sm outline-none focus:border-mint" />
