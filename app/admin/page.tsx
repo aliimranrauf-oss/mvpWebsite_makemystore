@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/admin-auth";
 import { getSupabaseServerClient } from "@/lib/supabase-server";
-import { logoutAction, updateLeadAction } from "./actions";
+import { updateLeadAction } from "./actions";
+import AdminNav from "@/components/admin/AdminNav";
 
 export const metadata: Metadata = { title: "Leads - Admin", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -83,16 +84,12 @@ export default async function AdminPage({
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <AdminNav active="leads" />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-2xl font-semibold text-ink">Leads</h1>
-        <div className="flex items-center gap-3 text-sm">
-          <a href="/admin/export" className="rounded-full border border-border bg-surface px-4 py-2 font-medium text-ink hover:border-mint/60">
-            Export CSV
-          </a>
-          <form action={logoutAction}>
-            <button className="rounded-full px-4 py-2 font-medium text-muted hover:text-ink">Log out</button>
-          </form>
-        </div>
+        <a href="/admin/export" className="rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-mint/60">
+          Export CSV
+        </a>
       </div>
 
       {loadError && (
@@ -181,6 +178,22 @@ export default async function AdminPage({
                   className="min-w-[200px] flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none focus:border-mint"
                 />
                 <button className="rounded-full border border-border px-4 py-2 text-sm font-medium text-ink hover:border-mint/60">Save</button>
+                {l.email && (
+                  <>
+                    <a
+                      href={`/admin/compose?to=${encodeURIComponent(l.email)}&subject=${encodeURIComponent(`Re: your enquiry - ${l.service || "MakeMyStore"}`)}`}
+                      className="rounded-full bg-mint px-4 py-2 text-sm font-semibold text-white"
+                    >
+                      Reply
+                    </a>
+                    <a
+                      href={`/admin/inbox?folder=all&q=${encodeURIComponent(l.email)}`}
+                      className="rounded-full border border-border px-4 py-2 text-sm font-medium text-ink hover:border-mint/60"
+                    >
+                      Emails
+                    </a>
+                  </>
+                )}
               </form>
             </article>
           );
