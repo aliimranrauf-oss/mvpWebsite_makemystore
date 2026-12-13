@@ -34,12 +34,13 @@ function belongsToAddress(headers: { name: string; value: string }[] | undefined
   return blob.includes(MAIL_ADDRESS);
 }
 
+/** Read an env var, trimming spaces/newlines and stray quotes that often get pasted into Vercel. */
+function env(name: string): string {
+  return (process.env[name] || "").trim().replace(/^["'`]+|["'`]+$/g, "").trim();
+}
+
 export function gmailConfigured(): boolean {
-  return !!(
-    process.env.GOOGLE_CLIENT_ID &&
-    process.env.GOOGLE_CLIENT_SECRET &&
-    process.env.GOOGLE_REFRESH_TOKEN
-  );
+  return !!(env("GOOGLE_CLIENT_ID") && env("GOOGLE_CLIENT_SECRET") && env("GOOGLE_REFRESH_TOKEN"));
 }
 
 // ---------- auth ----------
@@ -52,9 +53,9 @@ async function accessToken(): Promise<string> {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
-      client_id: process.env.GOOGLE_CLIENT_ID || "",
-      client_secret: process.env.GOOGLE_CLIENT_SECRET || "",
-      refresh_token: process.env.GOOGLE_REFRESH_TOKEN || "",
+      client_id: env("GOOGLE_CLIENT_ID"),
+      client_secret: env("GOOGLE_CLIENT_SECRET"),
+      refresh_token: env("GOOGLE_REFRESH_TOKEN"),
       grant_type: "refresh_token",
     }),
     cache: "no-store",
@@ -232,7 +233,7 @@ export async function sendMail(opts: {
   inReplyTo?: string;
   references?: string;
 }): Promise<void> {
-  const from = process.env.GMAIL_FROM || `${SITE_NAME} <${CONTACT_EMAIL}>`;
+  const from = env("GMAIL_FROM") || `${SITE_NAME} <${CONTACT_EMAIL}>`;
   const subject = oneLine(opts.subject);
   // RFC 2047 encode the subject so Urdu/emoji/accents survive.
   const encSubject = /^[\x20-\x7e]*$/.test(subject)
@@ -259,4 +260,106 @@ export async function sendMail(opts: {
     method: "POST",
     body: JSON.stringify({ raw, ...(opts.threadId ? { threadId: opts.threadId } : {}) }),
   });
+}
+
+// ---------- diagnostics (used by /admin/diagnose; never returns secret values) ----------
+export type DiagStep = { label: string; ok: boolean; detail: string };
+
+function shape(name: string, startsWith: string, minLen: number): DiagStep[] {
+  const raw = process.env[name] || "";
+  const clean = env(name);
+  const out: DiagStep[] = [];
+  out.push({ label: `${name} is set`, ok: !!raw, detail: raw ? `length ${raw.length}` : "MISSING in this deployment (add it in Vercel and Redeploy)" });
+  if (!raw) return out;
+  const dirty = raw !== raw.trim() || /^["'`]|["'`]$/.test(raw.trim()) || /\s/.test(clean);
+  out.push({
+    label: `${name} has no stray spaces/quotes`,
+    ok: !dirty,
+    detail: dirty ? "Has spaces, line breaks or quotes. Re-paste it cleanly (the app strips edge ones, but inner spaces break it)." : "clean",
+  });
+  out.push({
+    label: `${name} looks right`,
+    ok: clean.startsWith(startsWith) && clean.length >= minLen,
+    detail: `starts with "${startsWith}": ${clean.startsWith(startsWith) ? "yes" : "NO"}, length ${clean.length} (expected at least ${minLen})`,
+  });
+  return out;
+}
+
+export async function diagnose(): Promise<DiagStep[]> {
+  const steps: DiagStep[] = [];
+  steps.push({
+    label: "Deployment",
+    ok: true,
+    detail: `env: ${process.env.VERCEL_ENV || "local"}, commit: ${(process.env.VERCEL_GIT_COMMIT_SHA || "n/a").slice(0, 7)}`,
+  });
+  steps.push(...shape("GOOGLE_CLIENT_ID", "", 60));
+  const id = env("GOOGLE_CLIENT_ID");
+  steps.push({
+    label: "GOOGLE_CLIENT_ID ends with .apps.googleusercontent.com",
+    ok: id.endsWith(".apps.googleusercontent.com"),
+    detail: id ? `ends with ...${id.slice(-32)}` : "empty",
+  });
+  steps.push(...shape("GOOGLE_CLIENT_SECRET", "GOCSPX-", 35));
+  steps.push(...shape("GOOGLE_REFRESH_TOKEN", "1//", 60));
+
+  if (!gmailConfigured()) return steps;
+
+  // Token exchange
+  let token = "";
+  try {
+    const res = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        client_id: env("GOOGLE_CLIENT_ID"),
+        client_secret: env("GOOGLE_CLIENT_SECRET"),
+        refresh_token: env("GOOGLE_REFRESH_TOKEN"),
+        grant_type: "refresh_token",
+      }),
+      cache: "no-store",
+    });
+    const d = await res.json().catch(() => ({}));
+    if (res.ok && d.access_token) {
+      token = d.access_token;
+      steps.push({ label: "Google accepts ID + secret + refresh token", ok: true, detail: `scope: ${d.scope || "?"}` });
+    } else {
+      const hint =
+        d.error === "invalid_client"
+          ? "Client ID or secret is wrong (or from a different client). Re-copy both from Google Cloud -> Clients, using the copy icon."
+          : d.error === "invalid_grant"
+          ? "Refresh token is wrong, expired (app in Testing = 7 days) or was revoked. Make a new one in OAuth Playground using the CURRENT secret."
+          : "";
+      steps.push({ label: "Google accepts ID + secret + refresh token", ok: false, detail: `${d.error || res.status}: ${d.error_description || ""} ${hint}`.trim() });
+    }
+  } catch (e) {
+    steps.push({ label: "Reach Google token server", ok: false, detail: e instanceof Error ? e.message : "network error" });
+  }
+  if (!token) return steps;
+
+  // Gmail profile
+  try {
+    const r = await fetch(`${API}/profile`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) {
+      steps.push({ label: "Gmail API works (Gmail API enabled, scope OK)", ok: true, detail: `connected mailbox: ${d.emailAddress}, ${d.messagesTotal} messages` });
+      steps.push({
+        label: "Connected mailbox vs shown address",
+        ok: true,
+        detail: `Login mailbox ${d.emailAddress}. Admin shows only mail to/from ${MAIL_ADDRESS}. Mail is sent as ${MAIL_ADDRESS} only if it is a verified "Send mail as" alias in that Gmail.`,
+      });
+    } else {
+      steps.push({ label: "Gmail API works", ok: false, detail: `${r.status}: ${d?.error?.message || "failed"} (if "has not been used"/"disabled": enable Gmail API in Google Cloud)` });
+    }
+  } catch (e) {
+    steps.push({ label: "Gmail API works", ok: false, detail: e instanceof Error ? e.message : "error" });
+  }
+
+  // Scoped inbox listing
+  try {
+    const r = await listMail({ folder: "inbox", max: 5 });
+    steps.push({ label: `Inbox filter for ${MAIL_ADDRESS}`, ok: true, detail: `${r.items.length} recent email(s) found` });
+  } catch (e) {
+    steps.push({ label: "Inbox filter", ok: false, detail: e instanceof Error ? e.message : "error" });
+  }
+  return steps;
 }
