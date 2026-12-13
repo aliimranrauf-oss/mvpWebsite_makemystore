@@ -18,3 +18,6 @@ create index if not exists admin_sent_emails_created_at_idx
 -- Row Level Security ON with no policies = the public/anon key can never read this table.
 -- The admin page uses the server-side service role key, which bypasses RLS.
 alter table public.admin_sent_emails enable row level security;
+
+-- Make the API see the new table right away (fixes "Could not find the table ... in the schema cache").
+notify pgrst, 'reload schema';

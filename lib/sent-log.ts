@@ -59,9 +59,13 @@ export async function getSent(id: string): Promise<SentRow | null> {
 }
 
 export async function sentLogReady(): Promise<{ ok: boolean; detail: string }> {
-  const { error, count } = await getSupabaseServerClient()
-    .from("admin_sent_emails")
-    .select("id", { count: "exact", head: true });
-  if (error) return { ok: false, detail: `${error.message} (run supabase/admin-sent-emails.sql in Supabase SQL Editor)` };
-  return { ok: true, detail: `table found, ${count ?? 0} record(s)` };
+  // A real select (not a HEAD request): HEAD requests can hide "table not found" errors.
+  const { data, error } = await getSupabaseServerClient().from("admin_sent_emails").select("id").limit(1);
+  if (error) {
+    return {
+      ok: false,
+      detail: `${error.message || "table not reachable"}. Run supabase/admin-sent-emails.sql in the Supabase SQL Editor of THIS project (the one SUPABASE_URL points to).`,
+    };
+  }
+  return { ok: true, detail: `table found${data && data.length ? ", has records" : ", empty"}` };
 }
