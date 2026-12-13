@@ -10,6 +10,7 @@
 // Server-only: never import this from a "use client" component.
 
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/constants";
+import { sentLogReady } from "@/lib/sent-log";
 
 const API = "https://gmail.googleapis.com/gmail/v1/users/me";
 
@@ -26,13 +27,10 @@ export const MAIL_SINCE_MS: number = (() => {
   return Number.isNaN(t) ? DEFAULT_SINCE_MS : t;
 })();
 
-function scopeQuery(folder: "inbox" | "sent" | "all"): string {
+function scopeQuery(_folder: "inbox"): string {
   const a = MAIL_ADDRESS;
   const since = `after:${Math.floor(MAIL_SINCE_MS / 1000)}`;
-  const incoming = `(to:${a} OR cc:${a} OR deliveredto:${a})`;
-  if (folder === "inbox") return `in:inbox ${incoming} ${since}`;
-  if (folder === "sent") return `in:sent from:${a} ${since}`;
-  return `(${incoming} OR from:${a}) ${since}`;
+  return `in:inbox (to:${a} OR cc:${a} OR deliveredto:${a}) ${since}`;
 }
 
 /** True only if the message was sent from, or addressed to, MAIL_ADDRESS. */
@@ -162,7 +160,7 @@ export type MailSummary = {
 };
 
 export async function listMail(opts: {
-  folder: "inbox" | "sent" | "all";
+  folder: "inbox";
   q?: string;
   pageToken?: string;
   max?: number;
@@ -239,7 +237,7 @@ export async function markRead(id: string): Promise<void> {
 // ---------- sending ----------
 // Delivery goes through Resend (domain makemystore.online is already verified there, so SPF/DKIM/DMARC
 // align and mail does not land in spam). Gmail-API sending is only a fallback when RESEND_API_KEY is missing.
-// After a Resend send, a copy is stored in Gmail's Sent folder so the admin "Sent" tab and threads stay complete.
+// A record of every admin-sent email is kept in Supabase (lib/sent-log.ts), not in Gmail.
 type SendOpts = {
   to: string;
   subject: string;
@@ -303,21 +301,7 @@ export async function sendMail(opts: SendOpts): Promise<void> {
 
   if (apiKey) {
     const from = (process.env.RESEND_FROM || "").trim() || `${SITE_NAME} <${MAIL_ADDRESS}>`;
-    const id = await sendViaResend(opts, from, apiKey);
-
-    // Best effort: keep a copy in Gmail "Sent" (insert only stores it, it does NOT send again).
-    try {
-      const raw = buildRaw(opts, `${SITE_NAME} <${MAIL_ADDRESS}>`, [
-        `Date: ${new Date().toUTCString()}`,
-        `Message-ID: <${id || Date.now()}@${MAIL_ADDRESS.split("@")[1] || "makemystore.online"}>`,
-      ]);
-      await gmail(`/messages/insert`, {
-        method: "POST",
-        body: JSON.stringify({ raw, labelIds: ["SENT"], ...(opts.threadId ? { threadId: opts.threadId } : {}) }),
-      });
-    } catch (e) {
-      console.error("Sent mail was delivered but saving the Gmail Sent copy failed:", e);
-    }
+    await sendViaResend(opts, from, apiKey);
     return;
   }
 
@@ -431,6 +415,14 @@ export async function diagnose(): Promise<DiagStep[]> {
     }
   } catch (e) {
     steps.push({ label: "Gmail API works", ok: false, detail: e instanceof Error ? e.message : "error" });
+  }
+
+  // Sent log table
+  try {
+    const r = await sentLogReady();
+    steps.push({ label: "Sent log table (admin_sent_emails)", ok: r.ok, detail: r.detail });
+  } catch (e) {
+    steps.push({ label: "Sent log table (admin_sent_emails)", ok: false, detail: e instanceof Error ? e.message : "error" });
   }
 
   // Scoped inbox listing

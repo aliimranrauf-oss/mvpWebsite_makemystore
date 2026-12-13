@@ -187,7 +187,7 @@ export default async function AdminPage({
                       Reply
                     </a>
                     <a
-                      href={`/admin/inbox?folder=all&q=${encodeURIComponent(l.email)}`}
+                      href={`/admin/inbox?q=${encodeURIComponent(l.email)}`}
                       className="rounded-full border border-border px-4 py-2 text-sm font-medium text-ink hover:border-mint/60"
                     >
                       Emails

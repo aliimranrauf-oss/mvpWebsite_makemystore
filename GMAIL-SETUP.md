@@ -56,3 +56,7 @@ Mail sent from /admin goes out through Resend (RESEND_API_KEY, same key the lead
 makemystore.online is verified there (SPF/DKIM/DMARC align). A copy is saved into Gmail "Sent".
 Customer replies go to info@ (Cloudflare Email Routing -> your Gmail) and appear in the admin Inbox.
 Without RESEND_API_KEY the app falls back to sending via the Gmail API, which can land in spam.
+
+## Sent list (admin-sent emails only)
+Run supabase/admin-sent-emails.sql once in Supabase -> SQL Editor. Every email sent from /admin is recorded there
+and shown in the Sent tab. Nothing else from your Gmail "Sent" folder is shown or touched.
