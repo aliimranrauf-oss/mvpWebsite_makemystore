@@ -59,4 +59,4 @@ Without RESEND_API_KEY the app falls back to sending via the Gmail API, which ca
 
 ## Sent list (admin-sent emails only)
 Run supabase/admin-sent-emails.sql once in Supabase -> SQL Editor. Every email sent from /admin is recorded there
-and shown in the Sent tab. Nothing else from your Gmail "Sent" folder is shown or touched.
+and shown in the Sent tab. Received mail needs no table: it is read straight from Gmail.

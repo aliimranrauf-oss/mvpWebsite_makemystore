@@ -237,7 +237,7 @@ export async function markRead(id: string): Promise<void> {
 // ---------- sending ----------
 // Delivery goes through Resend (domain makemystore.online is already verified there, so SPF/DKIM/DMARC
 // align and mail does not land in spam). Gmail-API sending is only a fallback when RESEND_API_KEY is missing.
-// A record of every admin-sent email is kept in Supabase (lib/sent-log.ts), not in Gmail.
+// A record of every admin-sent email is kept in Supabase (lib/sent-log.ts).
 type SendOpts = {
   to: string;
   subject: string;
