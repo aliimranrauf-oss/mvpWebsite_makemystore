@@ -45,7 +45,14 @@ Gmail -> Settings -> Accounts -> "Send mail as" must contain info@makemystore.on
 (and be verified), otherwise Gmail sends from your main address.
 
 ## Security notes
+- The admin only shows mail received AFTER the setup time (MAIL_SINCE, default: when this was added). Your older Gmail messages are hidden, both in lists and when opened by link.
 - The admin inbox is limited to info@makemystore.online (GMAIL_ADDRESS). Mail for your other websites in the same Gmail is never listed or opened here (filtered on the server).
 - Anyone with ADMIN_PASSWORD can read your mail. Use a long unique password.
 - Incoming mail is shown as plain text only (never rendered as HTML).
 - Attachments are listed but not downloadable here: use the "open in Gmail" link.
+
+## Outgoing mail route
+Mail sent from /admin goes out through Resend (RESEND_API_KEY, same key the lead emails use), because
+makemystore.online is verified there (SPF/DKIM/DMARC align). A copy is saved into Gmail "Sent".
+Customer replies go to info@ (Cloudflare Email Routing -> your Gmail) and appear in the admin Inbox.
+Without RESEND_API_KEY the app falls back to sending via the Gmail API, which can land in spam.

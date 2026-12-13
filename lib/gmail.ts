@@ -17,12 +17,22 @@ const API = "https://gmail.googleapis.com/gmail/v1/users/me";
 // mail for other websites too; those are filtered out here, on the server.
 export const MAIL_ADDRESS = (process.env.GMAIL_ADDRESS || CONTACT_EMAIL).trim().toLowerCase();
 
+// The admin only shows mail that arrived AFTER this moment, so your existing Gmail inbox is never exposed.
+// Default = when this feature was set up (2026-12-13T10:14:42Z). Override in Vercel with MAIL_SINCE, e.g. 2026-12-20T09:00:00Z
+const DEFAULT_SINCE_MS = 1797156882000;
+export const MAIL_SINCE_MS: number = (() => {
+  const v = (process.env.MAIL_SINCE || "").trim().replace(/^["'`]+|["'`]+$/g, "");
+  const t = v ? Date.parse(v) : NaN;
+  return Number.isNaN(t) ? DEFAULT_SINCE_MS : t;
+})();
+
 function scopeQuery(folder: "inbox" | "sent" | "all"): string {
   const a = MAIL_ADDRESS;
+  const since = `after:${Math.floor(MAIL_SINCE_MS / 1000)}`;
   const incoming = `(to:${a} OR cc:${a} OR deliveredto:${a})`;
-  if (folder === "inbox") return `in:inbox ${incoming}`;
-  if (folder === "sent") return `in:sent from:${a}`;
-  return `(${incoming} OR from:${a})`;
+  if (folder === "inbox") return `in:inbox ${incoming} ${since}`;
+  if (folder === "sent") return `in:sent from:${a} ${since}`;
+  return `(${incoming} OR from:${a}) ${since}`;
 }
 
 /** True only if the message was sent from, or addressed to, MAIL_ADDRESS. */
@@ -172,6 +182,7 @@ export async function listMail(opts: {
         `/messages/${id}?format=metadata&metadataHeaders=From&metadataHeaders=To&metadataHeaders=Subject&metadataHeaders=Date`
       );
       const h = m.payload?.headers;
+      if (Number(m.internalDate) < MAIL_SINCE_MS) return null;
       return {
         id: m.id,
         threadId: m.threadId,
@@ -184,7 +195,7 @@ export async function listMail(opts: {
       } as MailSummary;
     })
   );
-  return { items, nextPageToken: list.nextPageToken };
+  return { items: items.filter((x): x is MailSummary => x !== null), nextPageToken: list.nextPageToken };
 }
 
 export type MailFull = MailSummary & {
@@ -198,6 +209,7 @@ export async function getMail(id: string): Promise<MailFull> {
   const m = await gmail<any>(`/messages/${encodeURIComponent(id)}?format=full`);
   const h = m.payload?.headers;
   if (!belongsToAddress(h)) throw new Error("This email does not belong to the admin mailbox.");
+  if (Number(m.internalDate) < MAIL_SINCE_MS) throw new Error("This email is older than the admin start date and is hidden.");
   const plain = findPart(m.payload, "text/plain");
   const html = plain ? null : findPart(m.payload, "text/html");
   return {
@@ -225,15 +237,19 @@ export async function markRead(id: string): Promise<void> {
 }
 
 // ---------- sending ----------
-export async function sendMail(opts: {
+// Delivery goes through Resend (domain makemystore.online is already verified there, so SPF/DKIM/DMARC
+// align and mail does not land in spam). Gmail-API sending is only a fallback when RESEND_API_KEY is missing.
+// After a Resend send, a copy is stored in Gmail's Sent folder so the admin "Sent" tab and threads stay complete.
+type SendOpts = {
   to: string;
   subject: string;
   text: string;
   threadId?: string;
   inReplyTo?: string;
   references?: string;
-}): Promise<void> {
-  const from = env("GMAIL_FROM") || `${SITE_NAME} <${CONTACT_EMAIL}>`;
+};
+
+function buildRaw(opts: SendOpts, from: string, extraHeaders: string[] = []): string {
   const subject = oneLine(opts.subject);
   // RFC 2047 encode the subject so Urdu/emoji/accents survive.
   const encSubject = /^[\x20-\x7e]*$/.test(subject)
@@ -247,6 +263,7 @@ export async function sendMail(opts: {
     "MIME-Version: 1.0",
     "Content-Type: text/plain; charset=UTF-8",
     "Content-Transfer-Encoding: base64",
+    ...extraHeaders,
   ];
   if (opts.inReplyTo) {
     headers.push(`In-Reply-To: ${oneLine(opts.inReplyTo)}`);
@@ -254,11 +271,61 @@ export async function sendMail(opts: {
   }
 
   const body = (Buffer.from(opts.text, "utf8").toString("base64").match(/.{1,76}/g) || []).join("\r\n");
-  const raw = b64urlEncode(Buffer.from(`${headers.join("\r\n")}\r\n\r\n${body}`, "utf8"));
+  return b64urlEncode(Buffer.from(`${headers.join("\r\n")}\r\n\r\n${body}`, "utf8"));
+}
 
+async function sendViaResend(opts: SendOpts, from: string, apiKey: string): Promise<string> {
+  const headers: Record<string, string> = {};
+  if (opts.inReplyTo) {
+    headers["In-Reply-To"] = oneLine(opts.inReplyTo);
+    headers["References"] = oneLine([opts.references, opts.inReplyTo].filter(Boolean).join(" "));
+  }
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: oneLine(from),
+      to: [oneLine(opts.to)],
+      subject: oneLine(opts.subject),
+      text: opts.text,
+      reply_to: MAIL_ADDRESS, // customer replies come back to info@ (-> your Gmail)
+      ...(Object.keys(headers).length ? { headers } : {}),
+    }),
+    cache: "no-store",
+  });
+  const d = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`Resend ${res.status}: ${d?.message || d?.error || "send failed"}`);
+  return d.id || "";
+}
+
+export async function sendMail(opts: SendOpts): Promise<void> {
+  const apiKey = (process.env.RESEND_API_KEY || "").trim();
+
+  if (apiKey) {
+    const from = (process.env.RESEND_FROM || "").trim() || `${SITE_NAME} <${MAIL_ADDRESS}>`;
+    const id = await sendViaResend(opts, from, apiKey);
+
+    // Best effort: keep a copy in Gmail "Sent" (insert only stores it, it does NOT send again).
+    try {
+      const raw = buildRaw(opts, `${SITE_NAME} <${MAIL_ADDRESS}>`, [
+        `Date: ${new Date().toUTCString()}`,
+        `Message-ID: <${id || Date.now()}@${MAIL_ADDRESS.split("@")[1] || "makemystore.online"}>`,
+      ]);
+      await gmail(`/messages/insert`, {
+        method: "POST",
+        body: JSON.stringify({ raw, labelIds: ["SENT"], ...(opts.threadId ? { threadId: opts.threadId } : {}) }),
+      });
+    } catch (e) {
+      console.error("Sent mail was delivered but saving the Gmail Sent copy failed:", e);
+    }
+    return;
+  }
+
+  // Fallback: send through the Gmail API (may land in spam unless SPF/DKIM allow Gmail for your domain).
+  const from = env("GMAIL_FROM") || `${SITE_NAME} <${CONTACT_EMAIL}>`;
   await gmail(`/messages/send`, {
     method: "POST",
-    body: JSON.stringify({ raw, ...(opts.threadId ? { threadId: opts.threadId } : {}) }),
+    body: JSON.stringify({ raw: buildRaw(opts, from), ...(opts.threadId ? { threadId: opts.threadId } : {}) }),
   });
 }
 
@@ -291,6 +358,18 @@ export async function diagnose(): Promise<DiagStep[]> {
     label: "Deployment",
     ok: true,
     detail: `env: ${process.env.VERCEL_ENV || "local"}, commit: ${(process.env.VERCEL_GIT_COMMIT_SHA || "n/a").slice(0, 7)}`,
+  });
+  steps.push({
+    label: "Admin shows mail received since",
+    ok: true,
+    detail: `${new Date(MAIL_SINCE_MS).toISOString()} (older mail in your Gmail is hidden; change with MAIL_SINCE in Vercel)`,
+  });
+  steps.push({
+    label: "Outgoing mail route",
+    ok: !!(process.env.RESEND_API_KEY || "").trim(),
+    detail: (process.env.RESEND_API_KEY || "").trim()
+      ? "Resend (good: domain is verified there, mail should not go to spam)"
+      : "RESEND_API_KEY missing: falling back to Gmail API, which can land in spam",
   });
   steps.push(...shape("GOOGLE_CLIENT_ID", "", 60));
   const id = env("GOOGLE_CLIENT_ID");
