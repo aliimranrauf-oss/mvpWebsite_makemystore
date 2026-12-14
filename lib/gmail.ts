@@ -234,6 +234,12 @@ export async function markRead(id: string): Promise<void> {
   });
 }
 
+/** Move a message to Gmail Trash (recoverable for 30 days). Only messages the admin is allowed to see. */
+export async function trashMail(id: string): Promise<void> {
+  await getMail(id); // throws if the message is not part of the admin mailbox / is older than the start date
+  await gmail(`/messages/${encodeURIComponent(id)}/trash`, { method: "POST" });
+}
+
 // ---------- sending ----------
 // Delivery goes through Resend (domain makemystore.online is already verified there, so SPF/DKIM/DMARC
 // align and mail does not land in spam). Gmail-API sending is only a fallback when RESEND_API_KEY is missing.

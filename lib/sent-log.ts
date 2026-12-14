@@ -58,6 +58,12 @@ export async function getSent(id: string): Promise<SentRow | null> {
   return (data as SentRow) || null;
 }
 
+export async function deleteSent(id: string): Promise<void> {
+  if (!UUID_RE.test(id)) throw new Error("Invalid id");
+  const { error } = await getSupabaseServerClient().from("admin_sent_emails").delete().eq("id", id);
+  if (error) throw new Error(error.message);
+}
+
 export async function sentLogReady(): Promise<{ ok: boolean; detail: string }> {
   // A real select (not a HEAD request): HEAD requests can hide "table not found" errors.
   const { data, error } = await getSupabaseServerClient().from("admin_sent_emails").select("id").limit(1);

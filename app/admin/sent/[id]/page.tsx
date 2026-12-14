@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/admin-auth";
 import { getSent, type SentRow } from "@/lib/sent-log";
 import AdminNav from "@/components/admin/AdminNav";
+import DeleteButton from "@/components/admin/DeleteButton";
+import { deleteSentAction } from "../../inbox/actions";
 
 export const metadata: Metadata = { title: "Sent email - Admin", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -22,7 +24,17 @@ export default async function SentMailPage({ params }: { params: { id: string } 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       <AdminNav active="inbox" />
-      <Link href="/admin/inbox?folder=sent" className="text-sm text-mint hover:underline">← Back to Sent</Link>
+      <div className="flex items-center justify-between gap-3">
+        <Link href="/admin/inbox?folder=sent" className="text-sm text-mint hover:underline">← Back to Sent</Link>
+        {mail && (
+          <DeleteButton
+            action={deleteSentAction}
+            id={mail.id}
+            returnTo="/admin/inbox?folder=sent"
+            confirmText="Remove this email from the Sent list? (The email already delivered to the customer cannot be recalled.)"
+          />
+        )}
+      </div>
 
       {error && <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
       {!error && !mail && <p className="mt-4 text-sm text-muted">Email not found.</p>}

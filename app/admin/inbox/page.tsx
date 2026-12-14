@@ -5,6 +5,8 @@ import { isAdmin } from "@/lib/admin-auth";
 import { gmailConfigured, listMail, type MailSummary } from "@/lib/gmail";
 import { listSent, type SentRow } from "@/lib/sent-log";
 import AdminNav from "@/components/admin/AdminNav";
+import DeleteButton from "@/components/admin/DeleteButton";
+import { deleteInboxEmailAction, deleteSentAction } from "./actions";
 
 export const metadata: Metadata = { title: "Inbox - Admin", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -19,7 +21,7 @@ const fmt = (d?: string) => {
 export default async function InboxPage({
   searchParams,
 }: {
-  searchParams: { folder?: string; q?: string; pt?: string; p?: string; sent?: string; warn?: string };
+  searchParams: { folder?: string; q?: string; pt?: string; p?: string; sent?: string; warn?: string; deleted?: string; delerr?: string };
 }) {
   if (!isAdmin()) redirect("/admin/login");
 
@@ -48,6 +50,12 @@ export default async function InboxPage({
   } catch (e) {
     error = e instanceof Error ? e.message : "Could not load mail.";
   }
+
+  const listUrl =
+    `/admin/inbox?folder=${folder}` +
+    (q ? `&q=${encodeURIComponent(q)}` : "") +
+    (searchParams.pt ? `&pt=${encodeURIComponent(searchParams.pt)}` : "") +
+    (page ? `&p=${page}` : "");
 
   const tab = (key: "inbox" | "sent", label: string) => (
     <Link
@@ -79,6 +87,14 @@ export default async function InboxPage({
           supabase/admin-sent-emails.sql once in Supabase (SQL Editor).
         </p>
       )}
+      {searchParams.deleted && (
+        <p className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          {folder === "sent" ? "Removed from the Sent list." : "Email deleted (moved to Gmail Trash, restorable for 30 days)."}
+        </p>
+      )}
+      {searchParams.delerr && (
+        <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">Could not delete: {searchParams.delerr}</p>
+      )}
       {error && <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
 
       <div className="flex flex-wrap items-center gap-3">
@@ -106,17 +122,27 @@ export default async function InboxPage({
           <div className="mt-4 divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
             {inbox.length === 0 && !error && <p className="p-6 text-sm text-muted">No emails found.</p>}
             {inbox.map((m) => (
-              <Link key={m.id} href={`/admin/inbox/${m.id}`} className="flex items-start gap-3 px-4 py-3 hover:bg-mint/5">
-                <span className={`mt-2 h-2 w-2 shrink-0 rounded-full ${m.unread ? "bg-mint" : "bg-transparent"}`} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <p className={`truncate text-sm ${m.unread ? "font-semibold text-ink" : "text-ink"}`}>{m.from}</p>
-                    <p className="shrink-0 text-xs text-muted">{fmt(m.date)}</p>
+              <div key={m.id} className="flex items-start hover:bg-mint/5">
+                <Link href={`/admin/inbox/${m.id}`} className="flex min-w-0 flex-1 items-start gap-3 px-4 py-3">
+                  <span className={`mt-2 h-2 w-2 shrink-0 rounded-full ${m.unread ? "bg-mint" : "bg-transparent"}`} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className={`truncate text-sm ${m.unread ? "font-semibold text-ink" : "text-ink"}`}>{m.from}</p>
+                      <p className="shrink-0 text-xs text-muted">{fmt(m.date)}</p>
+                    </div>
+                    <p className={`truncate text-sm ${m.unread ? "font-medium text-ink" : "text-ink"}`}>{m.subject}</p>
+                    <p className="truncate text-xs text-muted">{m.snippet}</p>
                   </div>
-                  <p className={`truncate text-sm ${m.unread ? "font-medium text-ink" : "text-ink"}`}>{m.subject}</p>
-                  <p className="truncate text-xs text-muted">{m.snippet}</p>
+                </Link>
+                <div className="shrink-0 py-3 pr-4">
+                  <DeleteButton
+                    action={deleteInboxEmailAction}
+                    id={m.id}
+                    returnTo={listUrl}
+                    confirmText="Delete this email? It will be moved to the Gmail Trash (restorable for 30 days)."
+                  />
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
           {nextToken && (
@@ -135,14 +161,24 @@ export default async function InboxPage({
           <div className="mt-2 divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
             {sent.length === 0 && !error && <p className="p-6 text-sm text-muted">No sent emails yet.</p>}
             {sent.map((m) => (
-              <Link key={m.id} href={`/admin/sent/${m.id}`} className="block px-4 py-3 hover:bg-mint/5">
-                <div className="flex items-baseline justify-between gap-3">
-                  <p className="truncate text-sm text-ink">To: {m.to_email}</p>
-                  <p className="shrink-0 text-xs text-muted">{fmt(m.created_at)}</p>
+              <div key={m.id} className="flex items-start hover:bg-mint/5">
+                <Link href={`/admin/sent/${m.id}`} className="block min-w-0 flex-1 px-4 py-3">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="truncate text-sm text-ink">To: {m.to_email}</p>
+                    <p className="shrink-0 text-xs text-muted">{fmt(m.created_at)}</p>
+                  </div>
+                  <p className="truncate text-sm font-medium text-ink">{m.subject}</p>
+                  <p className="truncate text-xs text-muted">{m.body}</p>
+                </Link>
+                <div className="shrink-0 py-3 pr-4">
+                  <DeleteButton
+                    action={deleteSentAction}
+                    id={m.id}
+                    returnTo={listUrl}
+                    confirmText="Remove this email from the Sent list? (The email already delivered to the customer cannot be recalled.)"
+                  />
                 </div>
-                <p className="truncate text-sm font-medium text-ink">{m.subject}</p>
-                <p className="truncate text-xs text-muted">{m.body}</p>
-              </Link>
+              </div>
             ))}
           </div>
           <div className="mt-4 flex justify-between text-sm">

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/admin-auth";
 import { MAIL_ADDRESS, extractEmail, getMail, gmailConfigured, markRead, type MailFull } from "@/lib/gmail";
-import { sendEmailAction } from "../actions";
+import { deleteInboxEmailAction, sendEmailAction } from "../actions";
+import DeleteButton from "@/components/admin/DeleteButton";
 import AdminNav from "@/components/admin/AdminNav";
 
 export const metadata: Metadata = { title: "Email - Admin", robots: { index: false, follow: false } };
@@ -37,7 +38,17 @@ export default async function MailPage({
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       <AdminNav active="inbox" />
-      <Link href="/admin/inbox" className="text-sm text-mint hover:underline">← Back to inbox</Link>
+      <div className="flex items-center justify-between gap-3">
+        <Link href="/admin/inbox" className="text-sm text-mint hover:underline">← Back to inbox</Link>
+        {mail && (
+          <DeleteButton
+            action={deleteInboxEmailAction}
+            id={mail.id}
+            returnTo="/admin/inbox"
+            confirmText="Delete this email? It will be moved to the Gmail Trash (restorable for 30 days)."
+          />
+        )}
+      </div>
 
       {error && <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
 
