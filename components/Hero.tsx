@@ -115,41 +115,6 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          <CareerGate>
-            <motion.div
-              variants={fadeUp}
-              className="mt-8 max-w-xl rounded-xl2 border border-mint/30 bg-mint/5 p-5"
-            >
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mint/10 text-mint">
-                  <Briefcase size={18} />
-                </span>
-                <h2 className="font-display text-lg font-semibold text-ink">Career Building</h2>
-              </div>
-              <ul className="mt-4 grid gap-2.5 sm:grid-cols-3">
-                <li className="flex items-center gap-2 rounded-lg bg-surface px-3 py-2.5 text-sm font-medium text-ink">
-                  <FileText size={16} className="shrink-0 text-mint" aria-hidden="true" />
-                  Write CV
-                </li>
-                <li className="flex items-center gap-2 rounded-lg bg-surface px-3 py-2.5 text-sm font-medium text-ink">
-                  <Mail size={16} className="shrink-0 text-mint" aria-hidden="true" />
-                  Cover Letter
-                </li>
-                <li className="flex items-center gap-2 rounded-lg bg-surface px-3 py-2.5 text-sm font-medium text-ink">
-                  <Linkedin size={16} className="shrink-0 text-mint" aria-hidden="true" />
-                  LinkedIn Optimisation
-                </li>
-              </ul>
-              <a
-                href="/contact?service=career-building#order-form"
-                className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
-              >
-                Get a quote
-                <ArrowRight size={16} />
-              </a>
-            </motion.div>
-          </CareerGate>
-
           <motion.dl
             variants={fadeUp}
             className="mt-10 grid grid-cols-3 gap-3 sm:max-w-md sm:gap-4"
@@ -191,6 +156,39 @@ export default function Hero() {
         </motion.div>
 
         <div className="hero-image-in relative mx-auto w-full max-w-lg lg:mx-0 lg:max-w-none">
+          <CareerGate>
+            <div
+              className="mb-6 rounded-xl2 border border-mint/30 bg-mint/5 p-5"
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mint/10 text-mint">
+                  <Briefcase size={18} />
+                </span>
+                <h2 className="font-display text-lg font-semibold text-ink">Career Building</h2>
+              </div>
+              <ul className="mt-4 grid gap-2.5 sm:grid-cols-3">
+                <li className="flex items-center gap-2 rounded-lg bg-surface px-3 py-2.5 text-sm font-medium text-ink">
+                  <FileText size={16} className="shrink-0 text-mint" aria-hidden="true" />
+                  Write CV
+                </li>
+                <li className="flex items-center gap-2 rounded-lg bg-surface px-3 py-2.5 text-sm font-medium text-ink">
+                  <Mail size={16} className="shrink-0 text-mint" aria-hidden="true" />
+                  Cover Letter
+                </li>
+                <li className="flex items-center gap-2 rounded-lg bg-surface px-3 py-2.5 text-sm font-medium text-ink">
+                  <Linkedin size={16} className="shrink-0 text-mint" aria-hidden="true" />
+                  LinkedIn Optimisation
+                </li>
+              </ul>
+              <a
+                href="/contact?service=career-building#order-form"
+                className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+              >
+                Get a quote
+                <ArrowRight size={16} />
+              </a>
+            </div>
+          </CareerGate>
           <div className="hero-image-float">
           {!imgFailed && (
             <Image
