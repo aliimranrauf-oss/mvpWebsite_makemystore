@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 import { services } from "@/lib/data";
+import { useCareerAllowed } from "@/components/CareerGate";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -27,6 +28,11 @@ export default function ContactForm({
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [service, setService] = useState(defaultService);
+  const careerAllowed = useCareerAllowed();
+
+  useEffect(() => {
+    if (careerAllowed === false && service === "career-building") setService("other");
+  }, [careerAllowed, service]);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -211,6 +217,9 @@ export default function ContactForm({
                 {s.title}
               </option>
             ))}
+            {careerAllowed && (
+              <option value="career-building">Career Building (CV, Cover Letter, LinkedIn)</option>
+            )}
             <option value="other">Something else</option>
           </select>
         </div>

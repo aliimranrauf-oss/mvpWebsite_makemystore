@@ -31,7 +31,7 @@ export const tools: Tool[] = [
     keywords: ["qr code generator", "free qr code", "whatsapp qr code", "menu qr code", "url to qr code"],
     intro: "QR codes connect printed material to the web: restaurant menus, shop windows, business cards and payment links. Paste a link or text and your code appears instantly. These codes never expire and have no tracking redirect.",
     steps: ["Paste a URL, text, or a wa.me WhatsApp link.", "Choose the size.", "Click Download PNG and print or share it."],
-    faqs: [{ q: "Do these QR codes expire?", a: "No. The code holds your data directly, so it works forever." }, { q: "Can I make a WhatsApp QR code?", a: "Yes. Use a link like https://wa.me/447700900123." }, { q: "Is it free for commercial use?", a: "Yes, use them on menus, packaging and flyers." }], cta: POS },
+    faqs: [{ q: "Do these QR codes expire?", a: "No. The code holds your data directly, so it works forever." }, { q: "Can I make a WhatsApp QR code?", a: "Yes. Use a link in the format https://wa.me/ followed by your number with country code." }, { q: "Is it free for commercial use?", a: "Yes, use them on menus, packaging and flyers." }], cta: POS },
   { slug: "cv-builder", name: "Free CV Builder", h1: "Free CV Builder: Make a Clean Resume & Download as PDF",
     title: "Free CV & Resume Builder: Download PDF, No Sign-up | MakeMyStore",
     description: "Build an ATS-friendly CV online for free. Fill in the form, preview live and save as PDF. Nothing is stored.",

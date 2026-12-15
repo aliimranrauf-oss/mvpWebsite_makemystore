@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { CONTACT_EMAIL, SITE_NAME, SITE_URL, WHATSAPP_DISPLAY } from "@/lib/constants";
+import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/constants";
 
 // Lead emails via Resend (domain makemystore.online is verified in Resend).
 //
@@ -66,7 +66,7 @@ export async function sendLeadEmails(lead: LeadEmail): Promise<void> {
       <p>Thanks for contacting ${SITE_NAME}. We have received your message and will reply within 24 hours with a fixed quote.</p>
       <p style="color:#64748B">Your message:</p>
       <blockquote style="margin:0;padding-left:12px;border-left:3px solid #E6EAE8;white-space:pre-wrap">${esc(lead.message)}</blockquote>
-      <p>If it is urgent you can also message us on WhatsApp: ${WHATSAPP_DISPLAY}.</p>
+      <p>If it is urgent you can also email us at ${CONTACT_EMAIL}.</p>
       <p>${SITE_NAME}</p>
     </div>`;
 

@@ -4,6 +4,7 @@ import OrderButton from "@/components/OrderButton";
 import { orderHref, serviceOrderHref } from "@/lib/order";
 import { tierThemes, themeAt } from "@/lib/card-theme";
 import PriceReveal from "./PriceReveal";
+import CareerGate from "./CareerGate";
 
 /** Full tier cards. Used on /pricing. */
 export function TierGroup({
@@ -72,7 +73,7 @@ const ANCHOR: Record<string, string> = {
   pos: "pos",
 };
 
-type Row = { id: string; title: string; price: string; basis: string; desc: string; page: string };
+type Row = { id: string; title: string; price: string; basis: string; desc: string; page: string; quoteOnly?: boolean };
 
 function buildRows(): Row[] {
   const rows: Row[] = services.map((s) => ({
@@ -90,6 +91,15 @@ function buildRows(): Row[] {
     basis: "Fixed quote after a short scope review",
     desc: "Optional inventory, billing and customer system for shops.",
     page: "/pos-system",
+  });
+  rows.push({
+    id: "career-building",
+    title: "Career Building",
+    price: "Get a quote",
+    basis: "Quote after a short review",
+    desc: "CV writing, cover letter writing and LinkedIn optimisation, tailored to your target role.",
+    page: "/cv-writing",
+    quoteOnly: true,
   });
   return rows;
 }
@@ -111,7 +121,7 @@ export default function Pricing() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map((r, i) => {
             const th = themeAt(i);
-            return (
+            const card = (
             <PriceReveal key={r.id} index={i}>
             <div
               className={`flex h-full flex-col rounded-xl2 border p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${th.card} ${th.text}`}
@@ -122,16 +132,28 @@ export default function Pricing() {
                 {r.basis}
               </span>
               <p className={`mt-4 border-t border-current/10 pt-4 text-sm leading-relaxed ${th.sub}`}>{r.desc}</p>
-              <OrderButton href={serviceOrderHref(r.id)} plan={r.title} className={th.btn} />
-              <a
-                href={`/pricing#${ANCHOR[r.id] ?? "packages"}`}
-                className="mt-3 text-center text-sm font-medium underline underline-offset-4"
-              >
-                See prices
-              </a>
+              {r.quoteOnly ? (
+                <OrderButton
+                  href="/contact?service=career-building#order-form"
+                  plan={r.title}
+                  label="Get a quote"
+                  className={th.btn}
+                />
+              ) : (
+                <>
+                  <OrderButton href={serviceOrderHref(r.id)} plan={r.title} className={th.btn} />
+                  <a
+                    href={`/pricing#${ANCHOR[r.id] ?? "packages"}`}
+                    className="mt-3 text-center text-sm font-medium underline underline-offset-4"
+                  >
+                    See prices
+                  </a>
+                </>
+              )}
             </div>
             </PriceReveal>
             );
+            return r.quoteOnly ? <CareerGate key={r.id}>{card}</CareerGate> : card;
           })}
         </div>
 

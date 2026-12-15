@@ -11,7 +11,7 @@ import DemoChat from "@/components/DemoChat";
 import { chatbotTiers, chatbotFaqs, chatbotCarePlan, chatbotAddons, firstYearFrom } from "@/lib/data";
 import { orderHref } from "@/lib/order";
 import { tierThemes } from "@/lib/card-theme";
-import { SITE_URL, WHATSAPP_NUMBER, AI_CHATBOT_VIDEO } from "@/lib/constants";
+import { SITE_URL, AI_CHATBOT_VIDEO } from "@/lib/constants";
 import YouTubeFacade from "@/components/YouTubeFacade";
 import { buildMetadata, serviceJsonLd, breadcrumbJsonLd, faqJsonLd, lowestPrice } from "@/lib/seo";
 import { chatbotCountries, chatbotHreflang } from "@/lib/chatbot-countries";
@@ -140,16 +140,6 @@ export default function AiChatbotPage() {
             >
               Get a free quote
             </a>
-            {WHATSAPP_NUMBER && (
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi, I'd like a quote for an AI chatbot for my business.")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-mint/60 hover:text-mint"
-              >
-                Chat on WhatsApp
-              </a>
-            )}
           </div>
         </PageHeader>
 

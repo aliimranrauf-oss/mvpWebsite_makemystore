@@ -2,6 +2,7 @@
 
 import ChatWidget, { type ChatBotReply, type ChatHistoryMessage } from "@/components/ChatWidget";
 import { getFaqResponse } from "@/lib/chatbot/faq-bot";
+import { isCareerBlockedClient } from "@/lib/geo";
 
 function delay(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -39,7 +40,7 @@ export default function HybridChatBot() {
 
     // Step 1: try the free FAQ matcher first.
     await delay(200);
-    const faqReply = getFaqResponse(userMessage);
+    const faqReply = getFaqResponse(userMessage, { careerBlocked: isCareerBlockedClient() });
 
     if (faqReply.matched) {
       // Real topic match — answer instantly, no AI call made.

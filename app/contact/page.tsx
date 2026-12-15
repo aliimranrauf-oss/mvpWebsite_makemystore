@@ -46,7 +46,8 @@ export default function ContactPage({
   searchParams: { service?: string; ref?: string; package?: string; plan?: string };
 }) {
   const defaultService =
-    searchParams.service && services.some((s) => s.slug === searchParams.service)
+    searchParams.service &&
+    (searchParams.service === "career-building" || services.some((s) => s.slug === searchParams.service))
       ? (searchParams.service as string)
       : "other";
 
@@ -59,6 +60,9 @@ export default function ContactPage({
 
   const defaultMessage =
     (searchParams.ref && REF_MESSAGES[searchParams.ref]) ||
+    (searchParams.service === "career-building" && !searchParams.plan
+      ? "I'd like a quote for Career Building (CV writing, cover letter, LinkedIn optimisation). My target role is: "
+      : "") ||
     (chosen
       ? `I want to order: ${chosen.label} - ${chosen.name} (${chosen.price}). My business is: `
       : "");

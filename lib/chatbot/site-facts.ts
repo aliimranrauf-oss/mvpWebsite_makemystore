@@ -5,10 +5,8 @@
 // (Terms, Privacy, About, Contact pages). Do not add anything the site does not
 // say: if it isn't published, the bots should send people to the team instead.
 
-import { CONTACT_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/lib/constants";
+import { CONTACT_EMAIL } from "@/lib/constants";
 
-/** Tap-to-chat link for the business WhatsApp number. */
-export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}`;
 import { chatbotCarePlan } from "@/lib/data";
 import { tools } from "@/lib/tools";
 
@@ -34,7 +32,7 @@ export const siteFacts: SiteFact[] = [
       "link to the form", "get a quote", "request a quote", "send my details", "fill the form", "fill in the form",
       "where is the form", "where do i sign up", "sign up",
     ],
-    a: `To order, tap "Get a quote" below and fill in the quick form with what you need, and we\'ll confirm everything within 24 hours. You can also WhatsApp us on ${WHATSAPP_DISPLAY} or email ${CONTACT_EMAIL}.`,
+    a: `To order, tap "Get a quote" below and fill in the quick form with what you need, and we\'ll confirm everything within 24 hours. You can also email us at ${CONTACT_EMAIL}.`,
     suggestQuote: true,
   },
   {
@@ -48,7 +46,7 @@ export const siteFacts: SiteFact[] = [
       "contact information", "where can i contact", "where do i contact", "how can i contact", "where to contact",
       "how to contact", "email you", "send an email", "write to you",
     ],
-    a: `You can reach us on WhatsApp at ${WHATSAPP_DISPLAY} or by email at ${CONTACT_EMAIL}. Or tap "Get a quote" below and fill in the quick form, and the team replies within 24 hours.`,
+    a: `You can reach us by email at ${CONTACT_EMAIL}. Or tap "Get a quote" below and fill in the quick form, and the team replies within 24 hours.`,
     suggestQuote: true,
   },
   {

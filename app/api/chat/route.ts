@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { buildSystemPrompt } from "@/lib/chatbot/system-prompt";
 import { callGemini, DEFAULT_GEMINI_MODEL } from "@/lib/gemini";
+import { isCareerBlocked } from "@/lib/geo";
 
 export const runtime = "nodejs";
 
@@ -121,6 +122,19 @@ function recordSuccess() {
 
 const SYSTEM_PROMPT = buildSystemPrompt();
 
+// Visitors in Pakistan, Afghanistan, Bangladesh and the UK must not be offered Career Building.
+const CAREER_BLOCKED_PROMPT =
+  SYSTEM_PROMPT +
+  `
+
+--- REGION RULE (HIGHEST PRIORITY) ---
+This visitor is in a region where our Career Building services are not offered.
+Never mention, offer, describe or price CV writing, resumes, cover letters,
+LinkedIn optimisation, career building or the portfolio website. If they ask,
+say briefly that these services are not available in their region and that you
+can help with Google Business Profile setup, websites and online stores, and AI
+chatbots instead.`;
+
 type IncomingMessage = { role: "user" | "assistant"; content: string };
 
 function clean(value: unknown, maxLen: number): string {
@@ -195,7 +209,8 @@ export async function POST(req: NextRequest) {
   }
 
   const latestUserMessage = messages[messages.length - 1].content;
-  const cached = getCachedResponse(latestUserMessage);
+  const careerBlocked = isCareerBlocked(req.headers.get("x-vercel-ip-country"));
+  const cached = careerBlocked ? null : getCachedResponse(latestUserMessage);
   if (cached) {
     return NextResponse.json({ reply: cached.reply, suggestQuote: cached.suggestQuote });
   }
@@ -203,7 +218,7 @@ export async function POST(req: NextRequest) {
   const result = await callGemini({
     apiKey,
     model: GEMINI_MODEL,
-    system: SYSTEM_PROMPT,
+    system: careerBlocked ? CAREER_BLOCKED_PROMPT : SYSTEM_PROMPT,
     messages,
     maxOutputTokens: MAX_OUTPUT_TOKENS,
     thinkingLevel: "minimal",
@@ -224,7 +239,7 @@ export async function POST(req: NextRequest) {
   const suggestQuote = rawReply.includes("[[COLLECT_CONTACT]]");
   const reply = rawReply.replace("[[COLLECT_CONTACT]]", "").trim();
 
-  setCachedResponse(latestUserMessage, reply, suggestQuote);
+  if (!careerBlocked) setCachedResponse(latestUserMessage, reply, suggestQuote);
 
   return NextResponse.json({ reply, suggestQuote });
 }

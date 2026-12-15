@@ -7,7 +7,7 @@ import { chatbotCountries } from "@/lib/chatbot-countries";
 import { demos } from "@/lib/demos";
 import { faqGroups } from "@/lib/faq-groups";
 import { siteFacts } from "@/lib/chatbot/site-facts";
-import { CONTACT_EMAIL, WHATSAPP_DISPLAY } from "@/lib/constants";
+import { CONTACT_EMAIL } from "@/lib/constants";
 import { content as cvContent, priceLine, usd, priceRange } from "@/lib/cv-data";
 
 export type FaqBotReply = {
@@ -313,7 +313,7 @@ function buildEntries(): Entry[] {
     {
       keywords: ["how to order", "how do i order", "place an order", "order a cv", "how can i order", "what do you need from me", "what do i need to send", "what information do you need"],
       requires: CV_TERMS,
-      response: `To order, tap "Get a quote" below and tell us the package you want and your target role, and we\'ll confirm your order and delivery date within 24 hours. You can also WhatsApp us on ${WHATSAPP_DISPLAY} or email ${CONTACT_EMAIL}. Prices by level: /cv-writing#packages`,
+      response: `To order, tap "Get a quote" below and tell us the package you want and your target role, and we\'ll confirm your order and delivery date within 24 hours. You can also email us at ${CONTACT_EMAIL}. Prices by level: /cv-writing#packages`,
       suggestQuote: true,
     },
     {
@@ -673,8 +673,20 @@ const LEAD_INTENT_KEYWORDS = [
   "talk to someone",
 ];
 
-export function getFaqResponse(userMessage: string): FaqBotReply {
+const CAREER_TOPIC_RE = /\b(cv|resume|resumes|linkedin|cover letters?|curriculum vitae|career building|portfolio website)\b/;
+
+export function getFaqResponse(userMessage: string, opts?: { careerBlocked?: boolean }): FaqBotReply {
   const normalized = normalize(userMessage);
+
+  // Career Building is not offered to visitors in Pakistan, Afghanistan, Bangladesh or the UK.
+  if (opts?.careerBlocked && CAREER_TOPIC_RE.test(normalized)) {
+    return {
+      text: `Sorry, CV, cover letter and LinkedIn services aren't available in your region. I can help with Google Business Profile setup, websites and online stores, and AI chatbots. For anything else you can email ${CONTACT_EMAIL}.`,
+      suggestQuote: false,
+      matched: true,
+    };
+  }
+
   const hasLeadIntent = LEAD_INTENT_KEYWORDS.some((k) => normalized.includes(k));
 
   for (const entry of ENTRIES) {
@@ -705,7 +717,7 @@ export function getFaqResponse(userMessage: string): FaqBotReply {
   }
 
   return {
-    text: `I didn't quite catch that. I can answer questions about prices, Google Business Profile setup, websites and online stores, AI chatbots, timelines, payment and more. For anything else, a real person will reply within 24 hours: ${CONTACT_EMAIL}, WhatsApp ${WHATSAPP_DISPLAY}, or /contact.`,
+    text: `I didn't quite catch that. I can answer questions about prices, Google Business Profile setup, websites and online stores, AI chatbots, timelines, payment and more. For anything else, a real person will reply within 24 hours: ${CONTACT_EMAIL} or /contact.`,
     suggestQuote: true,
     matched: false,
   };
