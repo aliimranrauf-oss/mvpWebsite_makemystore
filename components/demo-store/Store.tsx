@@ -88,14 +88,18 @@ export default function Store({ admin, base, biz, businesses, startEn }: any) {
         <div className="group">{businesses.map((b: any) => <a key={b.slug} className={`btn ${b.slug === biz.slug ? "on" : ""}`} href={url(admin, b.slug)}>{L(b.name_es, b.name_en)}</a>)}</div>
         <div className="group">
           {!admin && <span className="btn">{L("Cesta", "Cart")} {Object.values(cart).reduce((a, b) => a + b, 0)}</span>}
-          <a className="btn" href={url(!admin)}>{admin ? L("Ver la web", "View website") : L("Mis pedidos / Panel", "My orders / Panel")}</a>
+          <a className="btn cta" href={url(!admin)}>{admin ? L("Volver a la tienda", "Back to the store") : L("Panel admin (demo)", "Admin panel (demo)")}</a>
           <button className="btn" onClick={() => { setEn(!en); history.replaceState(null, "", `?biz=${biz.slug}${en ? "" : "&lang=en"}`); }}>{en ? "Español" : "English"}</button>
         </div>
       </header>
       <div className="wrap">
         {admin ? <Admin S={S} up={up} save={save} reset={reset} base={base} biz={biz} L={L} nm={nm} days={days} pop={pop} /> : <>
           <header className="hero">
-            <div><h1>{L("Tu negocio vende incluso cuando cierras", "Your business sells even when you’re closed")}</h1><p>{L("Demostración: no se cobra ni se envía nada.", "Demo: nothing is charged or sent.")}</p></div>
+            <div><h1>{L("Tu negocio vende incluso cuando cierras", "Your business sells even when you’re closed")}</h1><p>{L("Demostración: no se cobra ni se envía nada.", "Demo: nothing is charged or sent.")}</p>
+              <div className="actions">
+                <a className="btn solid" href="#tienda">{L("Probar la demo", "Try the demo")}</a>
+                <a className="btn ghost" href={url(true)}>{L("Ver mis pedidos en el panel", "See my orders in the panel")}</a>
+              </div></div>
             <div className="stage">
               <div className="note"><strong>{L("Nueva reserva", "New booking")}</strong></div>
               <div className="note"><strong>{L("Señal recibida: 20 €", "Deposit received: €20")}</strong><p>Bizum (demo)</p></div>
@@ -103,7 +107,7 @@ export default function Store({ admin, base, biz, businesses, startEn }: any) {
             </div>
           </header>
           {S.offer.on && <div className="offer">{S.offer.text || L(`Oferta: ${S.offer.pct}% de descuento en la tienda`, `Offer: ${S.offer.pct}% off in the shop`)}</div>}
-          <nav>{tabs.map((x) => <button key={x[0]} aria-pressed={x[0] === cur} onClick={() => setTab(x[0])}>{x[1]}</button>)}</nav>
+          <nav id="tienda">{tabs.map((x) => <button key={x[0]} aria-pressed={x[0] === cur} onClick={() => setTab(x[0])}>{x[1]}</button>)}</nav>
           {cur && <main className="panel">
             {cur === "book" && <>
               <h2>{L("Reserva tu cita", "Book your appointment")}</h2><p>{hours}</p>
@@ -141,7 +145,7 @@ export default function Store({ admin, base, biz, businesses, startEn }: any) {
           </main>}
         </>}
       </div>
-      <footer>{[name, S.info.address, S.info.phone, L("Sitio de demostración", "Demo site")].filter(Boolean).join(", ")}</footer>
+      <footer>{[name, S.info.address, S.info.phone, L("Sitio de demostración", "Demo site")].filter(Boolean).join(", ")} <a href="/">makemystore.online</a></footer>
       <dialog ref={dlg}><h2>{msg[0]}</h2><p>{msg[1]}</p><form method="dialog"><button className="go">OK</button></form></dialog>
     </div>
   );

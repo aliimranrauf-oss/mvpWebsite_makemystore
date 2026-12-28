@@ -33,6 +33,7 @@ export const NAV_LINKS = [
   },
   { href: "/pricing", label: "Pricing" },
   { href: "/ai-chatbot#demo", label: "Live Demo" },
+  { href: "/demos", label: "Tienda demo" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
